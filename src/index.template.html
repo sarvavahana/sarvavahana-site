@@ -1,0 +1,3199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarvavahana — Self Drive | Buses | Trucks | Farmhouses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0A0A0A;
+  --black-soft: #1A1A1A;
+  --gold: #C8A961;
+  --gold-bright: #E8C547;
+  --gold-dark: #8B7339;
+  --cream: #FBF8F1;
+  --cream-dark: #F0EBDC;
+  --dark-text: #1A1A1A;
+  --muted: #7A7A7A;
+  --muted-light: #B8B8B8;
+  --border: #E8E2D5;
+  --border-dark: #2A2A2A;
+  --success: #2E7D32;
+  --success-soft: #E8F5E9;
+  --danger: #C62828;
+  --danger-soft: #FFEBEE;
+  --warning: #ED6C02;
+  --warning-soft: #FFF4E5;
+  --info: #1565C0;
+  --info-soft: #E3F2FD;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: 'Manrope', -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--dark-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+input, select, textarea { font-family: inherit; font-size: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* ====== TOP STRIP ====== */
+.top-strip {
+  background: var(--black);
+  color: var(--cream);
+  padding: 14px 32px;
+  border-bottom: 2px solid var(--gold);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.brand-block { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+.brand-logo { width: 52px; height: 52px; flex-shrink: 0; }
+.brand-text { display: flex; flex-direction: column; line-height: 1; }
+.brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+}
+.brand-tag {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--muted-light);
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+.phone-strip { display: flex; gap: 28px; margin-left: auto; align-items: center; }
+.phone-item { display: flex; align-items: center; gap: 8px; }
+.phone-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.phone-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cream);
+}
+
+.admin-btn {
+  margin-left: 24px;
+  padding: 8px 18px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+  border-radius: 2px;
+}
+.admin-btn:hover { background: var(--gold); color: var(--black); }
+
+/* ====== HERO ====== */
+.hero {
+  background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 50%, #0A0A0A 100%);
+  color: var(--cream);
+  padding: 80px 32px 100px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(200, 169, 97, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(232, 197, 71, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; }
+
+.hero-crest { width: 110px; height: 110px; margin: 0 auto 28px; }
+
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 5.5vw, 72px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+.hero-title em { font-style: italic; color: var(--gold-bright); font-weight: 400; }
+
+.hero-sub {
+  font-size: 17px;
+  max-width: 640px;
+  margin: 0 auto 40px;
+  color: var(--muted-light);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.hero-services {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  flex-wrap: wrap;
+  margin-top: 36px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(200, 169, 97, 0.2);
+}
+.hero-service {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 110px;
+}
+.hero-service-icon {
+  width: 46px;
+  height: 46px;
+  color: var(--gold);
+}
+.hero-service-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+}
+
+/* ====== TABS + FORMS ====== */
+.booking-section {
+  max-width: 1200px;
+  margin: -50px auto 80px;
+  padding: 0 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.tab-nav {
+  display: flex;
+  background: var(--black);
+  border-radius: 4px 4px 0 0;
+  border: 1px solid var(--border-dark);
+  border-bottom: none;
+  overflow: hidden;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 22px 16px;
+  color: var(--muted-light);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  border-right: 1px solid var(--border-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.tab-btn:last-child { border-right: none; }
+.tab-btn svg { width: 22px; height: 22px; opacity: 0.6; transition: opacity 0.3s; }
+.tab-btn:hover { color: var(--gold-bright); background: rgba(200, 169, 97, 0.05); }
+.tab-btn:hover svg { opacity: 1; }
+.tab-btn.active {
+  background: var(--cream);
+  color: var(--black);
+  position: relative;
+}
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gold);
+}
+.tab-btn.active svg { opacity: 1; color: var(--gold-dark); }
+
+.tab-panel {
+  background: white;
+  padding: 48px;
+  border: 1px solid var(--border);
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.15);
+}
+
+.tab-panel-header { margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+.tab-panel-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 500;
+  color: var(--black);
+  margin-bottom: 8px;
+}
+.tab-panel-sub { color: var(--muted); font-size: 14px; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.form-grid .full { grid-column: 1 / -1; }
+
+.form-field { display: flex; flex-direction: column; gap: 8px; }
+.form-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.form-label .req { color: var(--danger); margin-left: 4px; }
+.form-input, .form-select, .form-textarea {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  background: var(--cream);
+  border-radius: 4px;
+  font-size: 15px;
+  color: var(--dark-text);
+  transition: all 0.2s ease;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(200, 169, 97, 0.15);
+}
+.form-textarea { resize: vertical; min-height: 90px; }
+
+.btn-primary {
+  background: var(--black);
+  color: var(--gold-bright);
+  padding: 16px 40px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--black);
+}
+.btn-primary:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-secondary {
+  background: white;
+  color: var(--black);
+  padding: 12px 24px;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+.btn-secondary:hover { border-color: var(--black); background: var(--cream); }
+
+.btn-ghost {
+  color: var(--muted);
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+.btn-ghost:hover { color: var(--black); background: var(--cream); }
+
+.form-submit {
+  margin-top: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.form-note { font-size: 13px; color: var(--muted); }
+
+/* ====== FOOTER ====== */
+.site-footer {
+  background: var(--black);
+  color: var(--muted-light);
+  padding: 50px 32px 30px;
+  text-align: center;
+}
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  color: var(--gold-bright);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.footer-address {
+  font-size: 14px;
+  color: var(--cream);
+  letter-spacing: 0.06em;
+  margin-bottom: 24px;
+}
+.footer-phones {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+}
+.footer-phones a { color: var(--gold); }
+.footer-divider { width: 60px; height: 1px; background: var(--gold); margin: 24px auto; }
+.footer-copy { font-size: 11px; letter-spacing: 0.18em; color: var(--muted); text-transform: uppercase; }
+
+/* ====== MODALS ====== */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(10, 10, 10, 0.75);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.modal-box {
+  background: white;
+  border-radius: 8px;
+  max-width: 480px;
+  width: 100%;
+  padding: 40px;
+  animation: slideUp 0.3s ease;
+}
+.modal-box.lg { max-width: 720px; }
+.modal-box.xl { max-width: 920px; max-height: 90vh; overflow-y: auto; }
+
+.modal-header { margin-bottom: 24px; text-align: center; }
+.modal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  color: var(--black);
+  margin-bottom: 6px;
+}
+.modal-sub { color: var(--muted); font-size: 14px; }
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: var(--muted);
+  padding: 6px;
+  border-radius: 4px;
+}
+.modal-close:hover { color: var(--black); background: var(--cream); }
+
+.success-icon {
+  width: 72px; height: 72px;
+  margin: 0 auto 20px;
+  background: var(--success-soft);
+  color: var(--success);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ====== ADMIN PANEL ====== */
+.admin-shell {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+  background: var(--cream);
+}
+
+.admin-sidebar {
+  background: var(--black);
+  color: var(--cream);
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+}
+.admin-brand {
+  padding: 0 24px 24px;
+  border-bottom: 1px solid var(--border-dark);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.admin-brand-logo { width: 36px; height: 36px; }
+.admin-brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  color: var(--gold-bright);
+  letter-spacing: 0.06em;
+}
+
+.nav-section { padding: 24px 0; }
+.nav-label {
+  padding: 0 24px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.nav-item {
+  width: 100%;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--cream);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+.nav-item:hover { background: rgba(255,255,255,0.05); }
+.nav-item.active {
+  background: rgba(200, 169, 97, 0.1);
+  border-left-color: var(--gold);
+  color: var(--gold-bright);
+}
+.nav-item svg { width: 18px; height: 18px; }
+.nav-badge {
+  margin-left: auto;
+  background: var(--gold);
+  color: var(--black);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.nav-bottom { margin-top: auto; padding: 24px; border-top: 1px solid var(--border-dark); }
+
+.admin-main { display: flex; flex-direction: column; overflow: hidden; }
+
+.admin-topbar {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 18px 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.admin-page-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  color: var(--black);
+  font-weight: 500;
+}
+
+/* dashboard cards */
+.dash-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  padding: 24px 32px 0;
+}
+.dash-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px 22px;
+  position: relative;
+  overflow: hidden;
+}
+.dash-card.featured {
+  background: var(--black);
+  color: var(--cream);
+  border-color: var(--black);
+}
+.dash-card.featured::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 4px;
+  background: var(--gold);
+}
+.dash-label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.dash-card.featured .dash-label { color: var(--gold); }
+.dash-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.dash-sub { font-size: 13px; color: var(--muted); }
+.dash-card.featured .dash-sub { color: var(--muted-light); }
+
+/* inbox */
+.inbox-shell {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 0;
+  padding: 24px 32px;
+  flex: 1;
+  min-height: 0;
+}
+
+.inbox-list {
+  background: white;
+  border: 1px solid var(--border);
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.inbox-filters {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.inbox-search {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: white;
+  font-size: 13px;
+}
+.inbox-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  color: var(--muted);
+  transition: all 0.15s ease;
+}
+.chip:hover { border-color: var(--gold); color: var(--black); }
+.chip.active { background: var(--black); border-color: var(--black); color: var(--gold-bright); }
+
+.inbox-items {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 70vh;
+}
+.inbox-item {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  display: block;
+  width: 100%;
+  text-align: left;
+  position: relative;
+}
+.inbox-item:hover { background: var(--cream); }
+.inbox-item.selected { background: var(--cream-dark); }
+.inbox-item.unread::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 24px;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+.item-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.item-name { font-weight: 700; font-size: 14px; color: var(--black); }
+.item-name.read { font-weight: 500; }
+.item-time { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.item-meta { font-size: 12px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.item-type {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: var(--cream-dark);
+  color: var(--gold-dark);
+}
+
+.status-pill {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 100px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.status-new { background: var(--info-soft); color: var(--info); }
+.status-contacted { background: var(--warning-soft); color: var(--warning); }
+.status-quoted { background: #F3E5F5; color: #6A1B9A; }
+.status-confirmed { background: #E8F5E9; color: var(--success); }
+.status-active { background: #FFF8E1; color: #F57F17; }
+.status-completed { background: var(--cream-dark); color: var(--gold-dark); }
+.status-cancelled { background: var(--danger-soft); color: var(--danger); }
+
+.inbox-empty {
+  padding: 60px 30px;
+  text-align: center;
+  color: var(--muted);
+}
+.inbox-empty svg { width: 60px; height: 60px; margin: 0 auto 16px; opacity: 0.3; }
+
+/* detail panel */
+.detail-panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 0 6px 6px 0;
+  padding: 32px;
+  overflow-y: auto;
+  max-height: 80vh;
+}
+.detail-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--muted);
+  padding: 60px;
+  text-align: center;
+}
+.detail-empty svg { width: 80px; height: 80px; opacity: 0.2; margin-bottom: 20px; }
+
+.detail-head { display: flex; justify-content: space-between; align-items: start; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+.detail-name { font-family: 'Cormorant Garamond', serif; font-size: 30px; color: var(--black); font-weight: 600; margin-bottom: 6px; }
+.detail-id { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+
+.detail-actions { display: flex; gap: 8px; }
+.action-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 4px;
+  background: var(--cream);
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  transition: all 0.2s ease;
+}
+.action-icon-btn:hover { background: var(--black); color: var(--gold-bright); border-color: var(--black); }
+.action-icon-btn svg { width: 18px; height: 18px; }
+
+.detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 28px; margin-bottom: 28px; }
+.detail-field { display: flex; flex-direction: column; gap: 4px; }
+.detail-field.full { grid-column: 1 / -1; }
+.detail-field-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+.detail-field-value { font-size: 14px; color: var(--dark-text); font-weight: 500; }
+
+.detail-section {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  margin-top: 24px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status-pipeline { display: flex; gap: 6px; flex-wrap: wrap; }
+.pipeline-btn {
+  padding: 8px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--muted);
+  background: white;
+  transition: all 0.2s ease;
+}
+.pipeline-btn:hover { border-color: var(--black); color: var(--black); }
+.pipeline-btn.active { background: var(--black); color: var(--gold-bright); border-color: var(--black); }
+
+.history-note {
+  background: var(--cream);
+  border-left: 3px solid var(--gold);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--dark-text);
+  border-radius: 0 4px 4px 0;
+  margin-bottom: 12px;
+}
+.history-note-meta { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+
+.notes-textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 13px;
+  resize: vertical;
+  min-height: 70px;
+  background: var(--cream);
+}
+
+.detail-actions-row { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+
+/* earnings */
+.earnings-shell { padding: 24px 32px; }
+
+.earnings-hero {
+  background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+  color: var(--cream);
+  border-radius: 8px;
+  padding: 36px 40px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.earnings-hero::after {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(200, 169, 97, 0.15) 0%, transparent 70%);
+}
+.earnings-hero-label {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.earnings-hero-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--gold-bright);
+  margin-bottom: 10px;
+}
+.earnings-hero-sub { color: var(--muted-light); font-size: 14px; }
+
+.earnings-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
+
+.earnings-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px 30px;
+}
+.earnings-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  color: var(--black);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.earnings-card-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+
+.month-list { display: flex; flex-direction: column; }
+.month-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.month-row:last-child { border-bottom: none; }
+.month-name { font-weight: 600; font-size: 14px; }
+.month-count { font-size: 12px; color: var(--muted); }
+.month-amount { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px; color: var(--black); }
+
+.chart-shell { height: 220px; display: flex; align-items: flex-end; gap: 14px; padding: 8px 0; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; }
+.bar-fill-wrap { flex: 1; width: 100%; display: flex; align-items: flex-end; }
+.bar-fill {
+  width: 100%;
+  background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
+  border-radius: 4px 4px 0 0;
+  min-height: 4px;
+  transition: height 0.6s ease;
+  position: relative;
+}
+.bar-fill:hover::after {
+  content: attr(data-amt);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--black);
+  color: var(--gold-bright);
+  padding: 4px 8px;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  border-radius: 3px;
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+.bar-label {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.split-row { display: grid; grid-template-columns: 1fr auto; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.split-row:last-child { border-bottom: none; }
+.split-name { font-size: 13px; color: var(--dark-text); display: flex; align-items: center; gap: 10px; }
+.split-dot { width: 8px; height: 8px; border-radius: 50%; }
+.split-amt { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; }
+
+/* invoice modal */
+.invoice-form { padding: 0 4px; }
+.line-item-row {
+  display: grid;
+  grid-template-columns: 2fr 0.7fr 1fr 1fr 36px;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.line-item-row:last-child { border-bottom: none; }
+
+.calc-block { background: var(--cream); padding: 20px 24px; border-radius: 4px; margin-top: 16px; }
+.calc-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; }
+.calc-row.total { border-top: 1px solid var(--gold); padding-top: 12px; margin-top: 8px; font-weight: 700; font-size: 18px; color: var(--black); }
+.calc-row .calc-val { font-family: 'JetBrains Mono', monospace; }
+
+.modal-footer { display: flex; gap: 10px; justify-content: flex-end; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); }
+
+/* ====== PRINT INVOICE ====== */
+.print-only { display: none; }
+
+@media print {
+  body * { visibility: hidden !important; }
+  .print-only, .print-only * { visibility: visible !important; }
+  .print-only { display: block !important; position: absolute; top: 0; left: 0; right: 0; }
+  @page { margin: 14mm; size: A4; }
+}
+
+.invoice-doc {
+  font-family: 'Manrope', sans-serif;
+  color: #000;
+  background: white;
+  padding: 0;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 18px;
+  border-bottom: 3px double #C8A961;
+  margin-bottom: 24px;
+}
+.invoice-brand-block { display: flex; align-items: center; gap: 14px; }
+.invoice-brand-logo { width: 60px; height: 60px; }
+.invoice-brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8B7339;
+}
+.invoice-brand-tag {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: #555;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.invoice-contact { text-align: right; font-size: 12px; color: #333; line-height: 1.7; }
+.invoice-contact .label { font-weight: 700; letter-spacing: 0.05em; }
+
+.invoice-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+.invoice-doc-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: #000;
+}
+.invoice-meta { text-align: right; font-size: 12px; line-height: 1.7; }
+.invoice-meta .num { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+
+.invoice-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px; }
+.party-block { padding: 14px 16px; background: #FBF8F1; border-left: 3px solid #C8A961; }
+.party-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #555;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.party-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.party-detail { font-size: 12px; color: #555; }
+
+.invoice-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+.invoice-table th {
+  background: #0A0A0A;
+  color: #E8C547;
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.invoice-table th.r, .invoice-table td.r { text-align: right; }
+.invoice-table th.c, .invoice-table td.c { text-align: center; }
+.invoice-table td {
+  padding: 14px;
+  border-bottom: 1px solid #E8E2D5;
+  font-size: 13px;
+}
+.invoice-table td.mono { font-family: 'JetBrains Mono', monospace; }
+.invoice-table tr:last-child td { border-bottom: 1px solid #C8A961; }
+
+.invoice-totals { display: flex; justify-content: flex-end; }
+.totals-block { width: 320px; }
+.totals-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; }
+.totals-row.line { border-bottom: 1px solid #E8E2D5; }
+.totals-row.grand {
+  background: #0A0A0A;
+  color: #E8C547;
+  padding: 14px 16px;
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.totals-row .v { font-family: 'JetBrains Mono', monospace; }
+
+.payment-block {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.payment-card {
+  background: #FBF8F1;
+  padding: 14px 18px;
+  border-left: 3px solid #C8A961;
+}
+.payment-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: #555; font-weight: 700; margin-bottom: 6px; }
+.payment-value { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 600; }
+
+.invoice-notes {
+  margin-top: 28px;
+  padding: 16px 20px;
+  background: #FBF8F1;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #555;
+}
+
+.invoice-footer {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 2px solid #C8A961;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: #8B7339;
+}
+
+/* ====== MOBILE BOTTOM NAV (admin only) ====== */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--black);
+  border-top: 2px solid var(--gold);
+  z-index: 40;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.mobile-bottom-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 6px 12px;
+  color: var(--muted-light);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bottom-nav-item svg { width: 22px; height: 22px; }
+.bottom-nav-item.active { color: var(--gold-bright); }
+.bottom-nav-item:active { background: rgba(255,255,255,0.08); }
+
+/* mobile back button */
+.mobile-back-btn { display: none; }
+
+/* ====== TABLET ====== */
+@media (max-width: 900px) {
+  .top-strip { flex-wrap: wrap; gap: 14px; padding: 14px 20px; }
+  .phone-strip { margin-left: 0; width: 100%; justify-content: flex-start; gap: 20px; order: 3; }
+  .admin-btn { margin-left: auto; }
+  .form-grid { grid-template-columns: 1fr; }
+  .tab-btn { padding: 16px 10px; font-size: 11px; }
+  .hero-title { font-size: 44px; }
+  .booking-section { padding: 0 20px; }
+  .tab-panel { padding: 32px 24px; }
+  .dash-cards { grid-template-columns: repeat(2, 1fr); padding: 20px; gap: 14px; }
+  .inbox-shell { grid-template-columns: 320px 1fr; padding: 20px; }
+  .earnings-grid { grid-template-columns: 1fr; }
+}
+
+/* ====== PHONE ====== */
+@media (max-width: 640px) {
+  /* Top strip — simplified */
+  .top-strip {
+    padding: 12px 16px;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+  .brand-block { gap: 10px; min-width: 0; flex: 1; }
+  .brand-logo { width: 42px; height: 42px; }
+  .brand-name { font-size: 20px; letter-spacing: 0.06em; }
+  .brand-tag { font-size: 9px; letter-spacing: 0.18em; }
+  .phone-strip { display: none; } /* hidden on phone — kept in footer */
+  .admin-btn {
+    margin-left: 0;
+    padding: 8px 12px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    flex-shrink: 0;
+  }
+
+  /* Hero */
+  .hero { padding: 48px 20px 60px; }
+  .hero-crest { width: 82px; height: 82px; margin-bottom: 22px; }
+  .hero-eyebrow { font-size: 10px; letter-spacing: 0.25em; margin-bottom: 16px; }
+  .hero-title { font-size: 34px; line-height: 1.08; margin-bottom: 20px; }
+  .hero-sub { font-size: 15px; margin-bottom: 28px; line-height: 1.6; }
+  .hero-services { gap: 24px; padding-top: 24px; margin-top: 28px; }
+  .hero-service { min-width: 64px; gap: 8px; }
+  .hero-service-icon { width: 32px; height: 32px; }
+  .hero-service-label { font-size: 12px; letter-spacing: 0.04em; }
+
+  /* Tabs — 2x2 grid */
+  .booking-section { margin: -36px auto 60px; padding: 0 12px; }
+  .tab-nav { flex-wrap: wrap; }
+  .tab-btn {
+    flex: 1 1 50%;
+    padding: 16px 8px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid var(--border-dark);
+    min-height: 64px;
+    gap: 6px;
+  }
+  .tab-btn:nth-child(2) { border-right: none; }
+  .tab-btn:nth-child(3), .tab-btn:nth-child(4) { border-bottom: none; }
+  .tab-btn svg { width: 20px; height: 20px; }
+  .tab-panel { padding: 26px 20px; }
+  .tab-panel-title { font-size: 26px; line-height: 1.15; }
+  .tab-panel-sub { font-size: 13px; }
+  .tab-panel-header { margin-bottom: 28px; padding-bottom: 20px; }
+
+  /* Forms — 16px to prevent iOS zoom */
+  .form-input, .form-select, .form-textarea {
+    font-size: 16px;
+    padding: 13px 14px;
+  }
+  .form-label { font-size: 11px; }
+  .form-submit {
+    flex-direction: column;
+    gap: 14px;
+    align-items: stretch;
+    margin-top: 28px;
+    padding-top: 22px;
+  }
+  .form-submit .btn-primary { justify-content: center; padding: 16px; width: 100%; }
+  .form-note { text-align: center; font-size: 12px; order: 2; }
+
+  /* Footer */
+  .site-footer { padding: 40px 20px 28px; }
+  .footer-brand { font-size: 26px; }
+  .footer-address { font-size: 13px; }
+  .footer-phones {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+  .footer-phones a {
+    display: inline-block;
+    padding: 10px 22px;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    font-size: 14px;
+  }
+
+  /* ===== ADMIN — MOBILE ===== */
+  .admin-shell { grid-template-columns: 1fr; min-height: 100vh; }
+  .admin-sidebar { display: none; }
+  .mobile-bottom-nav { display: block; }
+  .admin-main { padding-bottom: 70px; }
+
+  .admin-topbar { padding: 14px 18px; }
+  .admin-page-title { font-size: 22px; }
+  #admin-clock { display: none; }
+
+  /* Dashboard — single column, bigger cards */
+  .dash-cards {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 12px;
+  }
+  .dash-card { padding: 18px 22px; }
+  .dash-card.featured { padding: 22px 24px; }
+  .dash-value { font-size: 30px; }
+
+  /* Inbox — mail app pattern */
+  .inbox-shell {
+    grid-template-columns: 1fr;
+    padding: 0;
+    gap: 0;
+  }
+  .inbox-list {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid var(--border);
+  }
+  .inbox-filters { padding: 14px 16px; }
+  .inbox-search {
+    padding: 13px 14px;
+    font-size: 16px;
+  }
+  .inbox-chips {
+    gap: 6px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+    margin: 0 -2px;
+  }
+  .inbox-chips::-webkit-scrollbar { display: none; }
+  .chip {
+    white-space: nowrap;
+    padding: 7px 14px;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .inbox-items { max-height: none; }
+  .inbox-item { padding: 16px 18px; min-height: 70px; }
+  .item-name { font-size: 15px; }
+
+  /* Mail-app: show only list OR detail on mobile */
+  .inbox-shell[data-show="list"] .detail-panel { display: none; }
+  .inbox-shell[data-show="detail"] .inbox-list { display: none; }
+
+  .detail-panel {
+    border-radius: 0;
+    border: none;
+    padding: 16px 18px 32px;
+    max-height: none;
+  }
+  .detail-empty { display: none; } /* never shown on mobile — list is shown instead */
+
+  /* Mobile back button */
+  .mobile-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 12px 8px 0;
+    margin-bottom: 4px;
+    color: var(--gold-dark);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .mobile-back-btn svg { width: 18px; height: 18px; }
+
+  .detail-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding-bottom: 18px;
+  }
+  .detail-name { font-size: 24px; line-height: 1.1; }
+  .detail-id { font-size: 11px; }
+
+  /* Action icons row — full width buttons on mobile */
+  .detail-actions { gap: 8px; }
+  .action-icon-btn {
+    width: auto;
+    height: 48px;
+    flex: 1;
+    border-radius: 6px;
+  }
+  .action-icon-btn svg { width: 20px; height: 20px; }
+
+  .detail-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 18px;
+    margin-bottom: 22px;
+  }
+  .detail-field-value { font-size: 14px; }
+  .detail-field.full { grid-column: 1 / -1; }
+
+  .section-title { font-size: 18px; }
+
+  /* Status pipeline — wrap with bigger touch */
+  .status-pipeline { gap: 6px; }
+  .pipeline-btn {
+    padding: 10px 14px;
+    font-size: 11px;
+    min-height: 40px;
+    flex: 1 1 calc(50% - 3px);
+    text-align: center;
+  }
+
+  .notes-textarea { font-size: 16px; padding: 14px; }
+
+  .detail-actions-row {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .detail-actions-row .btn-primary,
+  .detail-actions-row .btn-secondary {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 20px;
+  }
+
+  /* Earnings — mobile */
+  .earnings-shell { padding: 16px; }
+  .earnings-hero { padding: 26px 24px; margin-bottom: 18px; }
+  .earnings-hero-value { font-size: 46px; }
+  .earnings-hero-label { font-size: 11px; }
+  .earnings-hero-sub { font-size: 12px; }
+  .earnings-grid { grid-template-columns: 1fr; gap: 16px; }
+  .earnings-card { padding: 22px 20px; }
+  .earnings-card-title { font-size: 19px; }
+  .chart-shell { height: 180px; gap: 8px; }
+  .bar-label { font-size: 9px; }
+
+  /* Modals — fullscreen on phone */
+  .modal-backdrop { padding: 0; align-items: stretch; }
+  .modal-box,
+  .modal-box.lg,
+  .modal-box.xl {
+    border-radius: 0;
+    max-width: 100%;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 22px 20px 16px;
+  }
+  .modal-close { top: 14px; right: 14px; }
+  .modal-title { font-size: 24px; }
+
+  .invoice-form .form-grid { grid-template-columns: 1fr; gap: 16px; }
+  .calc-block { padding: 18px 20px; }
+  .calc-row { font-size: 14px; }
+  .calc-row.total { font-size: 17px; }
+
+  /* Sticky CTA at bottom of invoice modal */
+  .modal-footer {
+    flex-direction: column;
+    gap: 8px;
+    position: sticky;
+    bottom: 0;
+    background: white;
+    margin: 24px -20px -16px;
+    padding: 14px 20px max(14px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -8px 16px -8px rgba(0,0,0,0.1);
+  }
+  .modal-footer button {
+    width: 100%;
+    padding: 15px;
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  /* Booking confirmation modal */
+  .success-icon { width: 64px; height: 64px; }
+
+  /* Bigger primary buttons */
+  .btn-primary { padding: 15px 26px; font-size: 12px; letter-spacing: 0.16em; }
+  .btn-secondary { padding: 13px 20px; font-size: 12px; }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  .top-strip { padding: 10px 12px; }
+  .brand-name { font-size: 18px; }
+  .brand-tag { display: none; }
+  .hero-title { font-size: 28px; }
+  .hero-services { gap: 18px; }
+  .hero-service { min-width: 56px; }
+}
+
+/* Touch-device tweaks (no hover) */
+@media (hover: none) {
+  .tab-btn:hover { background: inherit; color: var(--muted-light); }
+  .tab-btn.active { color: var(--black); }
+  .chip:hover { border-color: var(--border); color: var(--muted); }
+  .chip.active { border-color: var(--black); color: var(--gold-bright); }
+  .inbox-item:active { background: var(--cream-dark); }
+  .action-icon-btn:active { background: var(--black); color: var(--gold-bright); }
+  .btn-primary:active { background: var(--gold); color: var(--black); }
+}
+
+/* utility */
+.hidden { display: none !important; }
+.text-success { color: var(--success); }
+.text-danger { color: var(--danger); }
+.text-muted { color: var(--muted); }
+.flex { display: flex; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.mt-2 { margin-top: 8px; }
+.mb-2 { margin-bottom: 8px; }
+
+/* scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted-light); }
+</style>
+</head>
+<body>
+
+<!-- ================= PUBLIC VIEW ================= -->
+<div id="public-view">
+  <header class="top-strip">
+    <div class="brand-block">
+      <div class="brand-logo">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E8C547"/>
+              <stop offset="100%" stop-color="#8B7339"/>
+            </linearGradient>
+          </defs>
+          <!-- crown -->
+          <path d="M 25 28 L 30 18 L 38 26 L 50 14 L 62 26 L 70 18 L 75 28 L 75 33 L 25 33 Z" fill="url(#goldGrad)" stroke="#8B7339" stroke-width="0.5"/>
+          <circle cx="30" cy="18" r="2.5" fill="#E8C547"/>
+          <circle cx="50" cy="14" r="2.8" fill="#E8C547"/>
+          <circle cx="70" cy="18" r="2.5" fill="#E8C547"/>
+          <!-- main circle -->
+          <circle cx="50" cy="55" r="22" fill="#0A0A0A" stroke="url(#goldGrad)" stroke-width="2"/>
+          <!-- laurel wreath -->
+          <g fill="url(#goldGrad)" opacity="0.85">
+            <path d="M 22 50 Q 18 55 22 62 Q 26 58 24 52" />
+            <path d="M 20 58 Q 16 64 22 70 Q 26 66 22 60" />
+            <path d="M 24 65 Q 22 72 28 77 Q 30 72 26 67" />
+            <path d="M 78 50 Q 82 55 78 62 Q 74 58 76 52" />
+            <path d="M 80 58 Q 84 64 78 70 Q 74 66 78 60" />
+            <path d="M 76 65 Q 78 72 72 77 Q 70 72 74 67" />
+          </g>
+          <!-- SV monogram -->
+          <text x="50" y="63" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="26" font-weight="700" fill="url(#goldGrad)">SV</text>
+          <!-- bottom banner -->
+          <path d="M 22 82 L 50 78 L 78 82 L 78 92 L 50 88 L 22 92 Z" fill="url(#goldGrad)"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Sarvavahana</span>
+        <span class="brand-tag">Royal Mobility · Hyderabad</span>
+      </div>
+    </div>
+
+    <div class="phone-strip">
+      <div class="phone-item">
+        <span class="phone-label">Office</span>
+        <a href="tel:9063232422" class="phone-number">9063232422</a>
+      </div>
+      <div class="phone-item">
+        <span class="phone-label">Cell</span>
+        <a href="tel:7075267063" class="phone-number">7075267063</a>
+      </div>
+      <div class="phone-item">
+        <span class="phone-label">Cell</span>
+        <a href="tel:7386772213" class="phone-number">7386772213</a>
+      </div>
+    </div>
+
+    <button class="admin-btn" onclick="openAdminLogin()">Admin Login</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-crest">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldGradHero" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E8C547"/>
+              <stop offset="100%" stop-color="#8B7339"/>
+            </linearGradient>
+          </defs>
+          <path d="M 25 28 L 30 18 L 38 26 L 50 14 L 62 26 L 70 18 L 75 28 L 75 33 L 25 33 Z" fill="url(#goldGradHero)"/>
+          <circle cx="30" cy="18" r="2.5" fill="#E8C547"/>
+          <circle cx="50" cy="14" r="2.8" fill="#E8C547"/>
+          <circle cx="70" cy="18" r="2.5" fill="#E8C547"/>
+          <circle cx="50" cy="55" r="22" fill="#0A0A0A" stroke="url(#goldGradHero)" stroke-width="2"/>
+          <g fill="url(#goldGradHero)" opacity="0.85">
+            <path d="M 22 50 Q 18 55 22 62 Q 26 58 24 52" />
+            <path d="M 20 58 Q 16 64 22 70 Q 26 66 22 60" />
+            <path d="M 24 65 Q 22 72 28 77 Q 30 72 26 67" />
+            <path d="M 78 50 Q 82 55 78 62 Q 74 58 76 52" />
+            <path d="M 80 58 Q 84 64 78 70 Q 74 66 78 60" />
+            <path d="M 76 65 Q 78 72 72 77 Q 70 72 74 67" />
+          </g>
+          <text x="50" y="63" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="26" font-weight="700" fill="url(#goldGradHero)">SV</text>
+          <path d="M 22 82 L 50 78 L 78 82 L 78 92 L 50 88 L 22 92 Z" fill="url(#goldGradHero)"/>
+        </svg>
+      </div>
+      <div class="hero-eyebrow">Self Drive · Tours · Travels · Functions</div>
+      <h1 class="hero-title">A fleet for every <em>journey</em>,<br>across Telangana &amp; India.</h1>
+      <p class="hero-sub">From a weekend self-drive to a family pilgrimage, a load to be moved or a farmhouse for the celebration — book what you need in under a minute. Our team calls you back to confirm.</p>
+
+      <div class="hero-services">
+        <div class="hero-service">
+          <svg class="hero-service-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 17l-3-3m0 0l3-3m-3 3h13M16 7l3 3m0 0l-3 3m3-3H6"/>
+          </svg>
+          <span class="hero-service-label">Self-Drive Cars</span>
+        </div>
+        <div class="hero-service">
+          <svg class="hero-service-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0v6m0-6L8 19m-4-4l4 4 12-12"/>
+          </svg>
+          <span class="hero-service-label">Buses &amp; Vans</span>
+        </div>
+        <div class="hero-service">
+          <svg class="hero-service-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0zM13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1"/>
+          </svg>
+          <span class="hero-service-label">Goods Carriers</span>
+        </div>
+        <div class="hero-service">
+          <svg class="hero-service-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+          <span class="hero-service-label">Farmhouses</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking-section">
+    <nav class="tab-nav" id="tab-nav">
+      <button class="tab-btn active" data-tab="cars" onclick="switchTab('cars')">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M5 17a2 2 0 100 4 2 2 0 000-4zM19 17a2 2 0 100 4 2 2 0 000-4zM5 17l1.5-7h11L19 17M7 10h10"/></svg>
+        Book Self-Drive Cars
+      </button>
+      <button class="tab-btn" data-tab="buses" onclick="switchTab('buses')">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16h16M4 16V8a2 2 0 012-2h12a2 2 0 012 2v8M4 16v2a1 1 0 001 1h1a1 1 0 001-1v-2m10 0v2a1 1 0 001 1h1a1 1 0 001-1v-2M7 13h2m6 0h2M7 9h10"/></svg>
+        Book a Bus
+      </button>
+      <button class="tab-btn" data-tab="trucks" onclick="switchTab('trucks')">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0zM13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6 0a1 1 0 001 1h1"/></svg>
+        Book a Truck
+      </button>
+      <button class="tab-btn" data-tab="farmhouses" onclick="switchTab('farmhouses')">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Book a Farmhouse
+      </button>
+    </nav>
+    <div id="tab-content"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-brand">SARVAVAHANA</div>
+    <div class="footer-address">B.N Reddy Nagar · Vanasthalipuram · Hyderabad – 500070</div>
+    <div class="footer-phones">
+      <a href="tel:9063232422">Office: 9063232422</a>
+      <a href="tel:7075267063">Cell: 7075267063</a>
+      <a href="tel:7386772213">Cell: 7386772213</a>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-copy">Self Drive · Buses · Trucks · Farmhouses · All Over India</div>
+  </footer>
+</div>
+
+<!-- ================= ADMIN VIEW ================= -->
+<div id="admin-view" class="hidden">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <div class="admin-brand-logo">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldGradAdmin" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E8C547"/>
+                <stop offset="100%" stop-color="#8B7339"/>
+              </linearGradient>
+            </defs>
+            <path d="M 25 28 L 30 18 L 38 26 L 50 14 L 62 26 L 70 18 L 75 28 L 75 33 L 25 33 Z" fill="url(#goldGradAdmin)"/>
+            <circle cx="50" cy="55" r="22" fill="#0A0A0A" stroke="url(#goldGradAdmin)" stroke-width="2"/>
+            <text x="50" y="63" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="26" font-weight="700" fill="url(#goldGradAdmin)">SV</text>
+            <path d="M 22 82 L 50 78 L 78 82 L 78 92 L 50 88 L 22 92 Z" fill="url(#goldGradAdmin)"/>
+          </svg>
+        </div>
+        <span class="admin-brand-name">Sarvavahana</span>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">Operations</div>
+        <button class="nav-item active" data-admin-view="inbox" onclick="switchAdminView('inbox')">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          Inbox
+          <span class="nav-badge" id="nav-badge" style="display:none;">0</span>
+        </button>
+        <button class="nav-item" data-admin-view="earnings" onclick="switchAdminView('earnings')">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Earnings
+        </button>
+      </div>
+
+      <div class="nav-bottom">
+        <button class="nav-item" onclick="logoutAdmin()">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h1 class="admin-page-title" id="admin-page-title">Inbox</h1>
+        <div style="margin-left:auto; font-size:13px; color: var(--muted);" id="admin-clock"></div>
+      </div>
+
+      <div class="dash-cards" id="dash-cards"></div>
+
+      <div id="admin-content"></div>
+    </main>
+
+    <!-- Mobile bottom nav (shows only on phones via CSS) -->
+    <nav class="mobile-bottom-nav">
+      <div class="mobile-bottom-nav-grid">
+        <button class="bottom-nav-item" data-admin-view="inbox" onclick="switchAdminView('inbox')">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span>Inbox</span>
+        </button>
+        <button class="bottom-nav-item" data-admin-view="earnings" onclick="switchAdminView('earnings')">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Earnings</span>
+        </button>
+        <button class="bottom-nav-item" onclick="logoutAdmin()">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<!-- Hidden printable invoice -->
+<div id="print-invoice" class="print-only"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ========================== STATE ========================== */
+const STATE = {
+  view: 'public',
+  activeTab: 'cars',
+  bookings: [],
+  selectedBookingId: null,
+  adminView: 'inbox',
+  filterStatus: 'all',
+  filterType: 'all',
+  searchQuery: '',
+  invoiceCounter: 0,
+  invoicePrefix: 'SV',
+  loading: true,
+  mobileInboxView: 'list', // 'list' or 'detail' — only matters on phone
+};
+
+/* Supabase connection. Filled during the Vercel build from environment variables. */
+const SUPABASE_URL = '__SUPABASE_URL__';
+const SUPABASE_ANON_KEY = '__SUPABASE_ANON_KEY__';
+const ADMIN_EMAIL_DEFAULT = '__ADMIN_EMAIL__';
+const SUPABASE_READY =
+  SUPABASE_URL &&
+  SUPABASE_ANON_KEY &&
+  !SUPABASE_URL.startsWith('__') &&
+  !SUPABASE_ANON_KEY.startsWith('__') &&
+  window.supabase?.createClient;
+const db = SUPABASE_READY
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+
+/* ========================== CATALOG ========================== */
+const CAR_CATEGORIES = ['Hatch Back', 'Mini SUV', 'MUV (Innova)', 'Sedan'];
+const BUS_TYPES = ['Force Traveller', 'Swaraj Mazda', 'Mini Sleeper', '40-Seater Bus'];
+const TRUCK_TYPES = ['Tata Ace (Chota Hathi)', 'Tata 407', 'Eicher Canter', '14-Feet Truck', '17-Feet Truck', '20-Feet Container'];
+
+const STATUSES = ['new', 'contacted', 'quoted', 'confirmed', 'active', 'completed', 'cancelled'];
+const STATUS_LABEL = {
+  new: 'New',
+  contacted: 'Contacted',
+  quoted: 'Quoted',
+  confirmed: 'Confirmed',
+  active: 'Active',
+  completed: 'Completed',
+  cancelled: 'Cancelled',
+};
+
+const TYPE_LABEL = { cars: 'Self-Drive Car', buses: 'Bus', trucks: 'Truck', farmhouses: 'Farmhouse' };
+const TYPE_COLOR = { cars: '#1565C0', buses: '#6A1B9A', trucks: '#E65100', farmhouses: '#2E7D32' };
+
+/* ========================== STORAGE ========================== */
+function requireSupabase() {
+  if (db) return true;
+  alert('Supabase is not configured yet. Add the Vercel environment variables, then redeploy.');
+  return false;
+}
+
+async function loadAll() {
+  if (!db) {
+    STATE.bookings = [];
+    STATE.invoiceCounter = 0;
+    STATE.loading = false;
+    return;
+  }
+  try {
+    const { data, error } = await db
+      .from('bookings')
+      .select('id,data,created_at')
+      .order('created_at', { ascending: false });
+    if (error) throw error;
+    STATE.bookings = (data || []).map(row => row.data).filter(Boolean);
+  } catch { STATE.bookings = []; }
+  try {
+    const { data, error } = await db
+      .from('app_state')
+      .select('value')
+      .eq('key', 'invoiceCounter')
+      .maybeSingle();
+    if (error) throw error;
+    STATE.invoiceCounter = data && data.value ? parseInt(data.value) : 0;
+  } catch { STATE.invoiceCounter = 0; }
+  STATE.loading = false;
+}
+
+async function insertBooking(booking) {
+  if (!requireSupabase()) return false;
+  try {
+    const { error } = await db.from('bookings').insert({
+      id: booking.id,
+      data: booking,
+      created_at: booking.createdAt,
+    });
+    if (error) throw error;
+    return true;
+  } catch (e) {
+    console.error('Failed to create booking:', e);
+    alert('We could not submit the booking. Please call Sarvavahana directly.');
+    return false;
+  }
+}
+
+async function saveBooking(booking) {
+  if (!db) return false;
+  try {
+    const { error } = await db
+      .from('bookings')
+      .update({ data: booking, updated_at: nowIso() })
+      .eq('id', booking.id);
+    if (error) throw error;
+    return true;
+  } catch (e) {
+    console.error('Failed to save booking:', e);
+    flashMsg('Could not save changes');
+    return false;
+  }
+}
+
+async function removeBooking(id) {
+  if (!db) return false;
+  try {
+    const { error } = await db.from('bookings').delete().eq('id', id);
+    if (error) throw error;
+    return true;
+  } catch (e) {
+    console.error('Failed to delete booking:', e);
+    flashMsg('Could not delete booking');
+    return false;
+  }
+}
+
+async function persistCounter() {
+  if (!db) return;
+  try {
+    const { error } = await db
+      .from('app_state')
+      .upsert({ key: 'invoiceCounter', value: String(STATE.invoiceCounter), updated_at: nowIso() });
+    if (error) throw error;
+  } catch (e) { console.error('Failed to save counter:', e); }
+}
+
+/* ========================== UTILS ========================== */
+function formatINR(n) {
+  if (n === null || n === undefined || isNaN(n)) return '₹0';
+  const num = Number(n);
+  const sign = num < 0 ? '-' : '';
+  const abs = Math.abs(num).toFixed(0);
+  // Indian comma formatting
+  const lastThree = abs.length > 3 ? abs.substring(abs.length - 3) : abs;
+  const otherNumbers = abs.length > 3 ? abs.substring(0, abs.length - 3) : '';
+  const formatted = otherNumbers
+    ? otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + lastThree
+    : lastThree;
+  return sign + '₹' + formatted;
+}
+
+function uid() {
+  return 'bk_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+}
+
+function nowIso() { return new Date().toISOString(); }
+
+function formatDate(iso) {
+  if (!iso) return '—';
+  try {
+    const d = new Date(iso);
+    return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  } catch { return iso; }
+}
+
+function formatDateTime(iso) {
+  if (!iso) return '—';
+  try {
+    const d = new Date(iso);
+    return d.toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
+  } catch { return iso; }
+}
+
+function timeAgo(iso) {
+  if (!iso) return '';
+  const now = new Date();
+  const then = new Date(iso);
+  const sec = Math.floor((now - then) / 1000);
+  if (sec < 60) return 'just now';
+  if (sec < 3600) return Math.floor(sec / 60) + 'm ago';
+  if (sec < 86400) return Math.floor(sec / 3600) + 'h ago';
+  if (sec < 604800) return Math.floor(sec / 86400) + 'd ago';
+  return formatDate(iso);
+}
+
+function daysBetween(start, end) {
+  if (!start || !end) return 0;
+  const s = new Date(start);
+  const e = new Date(end);
+  const diff = (e - s) / (1000 * 60 * 60 * 24);
+  return Math.max(1, Math.ceil(diff));
+}
+
+function escapeHTML(s) {
+  if (s === null || s === undefined) return '';
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function nextInvoiceNumber() {
+  STATE.invoiceCounter += 1;
+  persistCounter();
+  const year = new Date().getFullYear();
+  return STATE.invoicePrefix + '-' + year + '-' + String(STATE.invoiceCounter).padStart(4, '0');
+}
+
+/* ========================== TAB FORMS ========================== */
+function todayPlus(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+function renderTabContent() {
+  const t = STATE.activeTab;
+  const el = document.getElementById('tab-content');
+  if (t === 'cars') el.innerHTML = renderCarsForm();
+  else if (t === 'buses') el.innerHTML = renderBusesForm();
+  else if (t === 'trucks') el.innerHTML = renderTrucksForm();
+  else if (t === 'farmhouses') el.innerHTML = renderFarmhousesForm();
+}
+
+function renderCarsForm() {
+  return `
+  <div class="tab-panel">
+    <div class="tab-panel-header">
+      <h2 class="tab-panel-title">Self-Drive Cars</h2>
+      <p class="tab-panel-sub">Choose your category, pick your dates — we'll call back to confirm availability and pricing.</p>
+    </div>
+    <form onsubmit="submitBooking(event, 'cars')">
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label">Your Name<span class="req">*</span></label>
+          <input class="form-input" name="name" required placeholder="Full name">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Phone Number<span class="req">*</span></label>
+          <input class="form-input" name="phone" required type="tel" placeholder="10-digit mobile" pattern="[0-9]{10}">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Email (optional)</label>
+          <input class="form-input" name="email" type="email" placeholder="for invoice copy">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Car Category<span class="req">*</span></label>
+          <select class="form-select" name="category" required>
+            <option value="">Choose category…</option>
+            ${CAR_CATEGORIES.map(c => `<option>${c}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Pickup Date &amp; Time<span class="req">*</span></label>
+          <input class="form-input" name="pickupDate" type="datetime-local" required min="${todayPlus(0)}T00:00">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Return Date &amp; Time<span class="req">*</span></label>
+          <input class="form-input" name="returnDate" type="datetime-local" required>
+        </div>
+        <div class="form-field full">
+          <label class="form-label">Pickup Location<span class="req">*</span></label>
+          <input class="form-input" name="pickupLocation" required placeholder="Area / landmark in Hyderabad">
+        </div>
+        <div class="form-field full">
+          <label class="form-label">Notes (optional)</label>
+          <textarea class="form-textarea" name="notes" placeholder="Anything else we should know? Specific car preference, accessories, etc."></textarea>
+        </div>
+      </div>
+      <div class="form-submit">
+        <div class="form-note">Submission is free. We'll call back to confirm.</div>
+        <button class="btn-primary" type="submit">Book Now
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </div>
+    </form>
+  </div>`;
+}
+
+function renderBusesForm() {
+  return `
+  <div class="tab-panel">
+    <div class="tab-panel-header">
+      <h2 class="tab-panel-title">Buses &amp; Vans for Hire</h2>
+      <p class="tab-panel-sub">Family tours, pilgrimages, group travel — all over India. Driver included.</p>
+    </div>
+    <form onsubmit="submitBooking(event, 'buses')">
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label">Your Name<span class="req">*</span></label>
+          <input class="form-input" name="name" required placeholder="Full name">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Phone Number<span class="req">*</span></label>
+          <input class="form-input" name="phone" required type="tel" placeholder="10-digit mobile" pattern="[0-9]{10}">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Email (optional)</label>
+          <input class="form-input" name="email" type="email" placeholder="for invoice copy">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Bus Type<span class="req">*</span></label>
+          <select class="form-select" name="category" required>
+            <option value="">Choose bus type…</option>
+            ${BUS_TYPES.map(c => `<option>${c}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Journey Start Date<span class="req">*</span></label>
+          <input class="form-input" name="pickupDate" type="datetime-local" required>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Return Date<span class="req">*</span></label>
+          <input class="form-input" name="returnDate" type="datetime-local" required>
+        </div>
+        <div class="form-field">
+          <label class="form-label">From<span class="req">*</span></label>
+          <input class="form-input" name="pickupLocation" required placeholder="Pickup point">
+        </div>
+        <div class="form-field">
+          <label class="form-label">To<span class="req">*</span></label>
+          <input class="form-input" name="dropLocation" required placeholder="Destination">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Number of Passengers<span class="req">*</span></label>
+          <input class="form-input" name="passengerCount" type="number" min="1" max="60" required placeholder="e.g. 25">
+        </div>
+        <div class="form-field full">
+          <label class="form-label">Notes (optional)</label>
+          <textarea class="form-textarea" name="notes" placeholder="Itinerary, halts, special arrangements…"></textarea>
+        </div>
+      </div>
+      <div class="form-submit">
+        <div class="form-note">Submission is free. We'll call back to confirm.</div>
+        <button class="btn-primary" type="submit">Book Now
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </div>
+    </form>
+  </div>`;
+}
+
+function renderTrucksForm() {
+  return `
+  <div class="tab-panel">
+    <div class="tab-panel-header">
+      <h2 class="tab-panel-title">Goods Carriers &amp; Trucks</h2>
+      <p class="tab-panel-sub">House shifting, commercial transport — all over India.</p>
+    </div>
+    <form onsubmit="submitBooking(event, 'trucks')">
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label">Your Name<span class="req">*</span></label>
+          <input class="form-input" name="name" required placeholder="Full name">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Phone Number<span class="req">*</span></label>
+          <input class="form-input" name="phone" required type="tel" placeholder="10-digit mobile" pattern="[0-9]{10}">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Email (optional)</label>
+          <input class="form-input" name="email" type="email">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Truck Type<span class="req">*</span></label>
+          <select class="form-select" name="category" required>
+            <option value="">Choose truck type…</option>
+            ${TRUCK_TYPES.map(c => `<option>${c}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Required Date<span class="req">*</span></label>
+          <input class="form-input" name="pickupDate" type="datetime-local" required>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Return / Drop Time (estimate)</label>
+          <input class="form-input" name="returnDate" type="datetime-local">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Pickup Location<span class="req">*</span></label>
+          <input class="form-input" name="pickupLocation" required placeholder="From">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Drop Location<span class="req">*</span></label>
+          <input class="form-input" name="dropLocation" required placeholder="To">
+        </div>
+        <div class="form-field full">
+          <label class="form-label">Type of Goods<span class="req">*</span></label>
+          <input class="form-input" name="goodsType" required placeholder="e.g. household items, furniture, commercial goods">
+        </div>
+        <div class="form-field full">
+          <label class="form-label">Notes (optional)</label>
+          <textarea class="form-textarea" name="notes" placeholder="Approximate quantity, fragile items, loading help needed…"></textarea>
+        </div>
+      </div>
+      <div class="form-submit">
+        <div class="form-note">Submission is free. We'll call back to confirm.</div>
+        <button class="btn-primary" type="submit">Book Now
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </div>
+    </form>
+  </div>`;
+}
+
+function renderFarmhousesForm() {
+  return `
+  <div class="tab-panel">
+    <div class="tab-panel-header">
+      <h2 class="tab-panel-title">Farmhouses for Functions &amp; Get-Togethers</h2>
+      <p class="tab-panel-sub">Curated properties across Telangana. We'll match you to the right venue and confirm by phone.</p>
+    </div>
+    <form onsubmit="submitBooking(event, 'farmhouses')">
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label">Your Name<span class="req">*</span></label>
+          <input class="form-input" name="name" required placeholder="Full name">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Phone Number<span class="req">*</span></label>
+          <input class="form-input" name="phone" required type="tel" placeholder="10-digit mobile" pattern="[0-9]{10}">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Email (optional)</label>
+          <input class="form-input" name="email" type="email">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Preferred Area<span class="req">*</span></label>
+          <input class="form-input" name="pickupLocation" required placeholder="e.g. Shamirpet, Moinabad, Chevella…">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Event Date<span class="req">*</span></label>
+          <input class="form-input" name="pickupDate" type="date" required>
+        </div>
+        <div class="form-field">
+          <label class="form-label">End Date (if multi-day)</label>
+          <input class="form-input" name="returnDate" type="date">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Guest Count<span class="req">*</span></label>
+          <input class="form-input" name="guestCount" type="number" min="1" required placeholder="e.g. 60">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Occasion<span class="req">*</span></label>
+          <select class="form-select" name="category" required>
+            <option value="">Choose occasion…</option>
+            <option>Family Function</option>
+            <option>Birthday</option>
+            <option>Get-Together</option>
+            <option>Corporate Event</option>
+            <option>Wedding-related</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label class="form-label">Notes (optional)</label>
+          <textarea class="form-textarea" name="notes" placeholder="Pool needed? Catering preferences? Decoration requirements?"></textarea>
+        </div>
+      </div>
+      <div class="form-submit">
+        <div class="form-note">Submission is free. We'll call back to confirm.</div>
+        <button class="btn-primary" type="submit">Book Now
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </div>
+    </form>
+  </div>`;
+}
+
+function switchTab(tab) {
+  STATE.activeTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  renderTabContent();
+}
+
+/* ========================== SUBMIT BOOKING ========================== */
+async function submitBooking(e, type) {
+  e.preventDefault();
+  const form = e.target;
+  const fd = new FormData(form);
+  const data = {};
+  fd.forEach((v, k) => { data[k] = v.trim ? v.trim() : v; });
+
+  const booking = {
+    id: uid(),
+    type,
+    status: 'new',
+    read: false,
+    createdAt: nowIso(),
+    statusHistory: [{ status: 'new', at: nowIso(), note: 'Booking received from website' }],
+    internalNotes: '',
+    name: data.name,
+    phone: data.phone,
+    email: data.email || '',
+    category: data.category || '',
+    pickupDate: data.pickupDate || '',
+    returnDate: data.returnDate || '',
+    pickupLocation: data.pickupLocation || '',
+    dropLocation: data.dropLocation || '',
+    passengerCount: data.passengerCount || '',
+    guestCount: data.guestCount || '',
+    goodsType: data.goodsType || '',
+    notes: data.notes || '',
+    perDayRate: 0,
+    days: daysBetween(data.pickupDate, data.returnDate || data.pickupDate),
+    subtotal: 0,
+    discountPercent: 0,
+    discountAmount: 0,
+    extraCharges: 0,
+    extraDesc: '',
+    total: 0,
+    advance: 0,
+    balance: 0,
+    paymentMode: '',
+    invoiceNumber: '',
+    invoiceDate: '',
+    invoiceGenerated: false,
+    completedDate: '',
+  };
+
+  const saved = await insertBooking(booking);
+  if (!saved) return;
+  STATE.bookings.unshift(booking);
+  form.reset();
+  showBookingConfirmation(booking);
+}
+
+function showBookingConfirmation(b) {
+  const html = `
+  <div class="modal-backdrop" onclick="this.remove()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="success-icon">
+        <svg width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div class="modal-header">
+        <div class="modal-title">Booking Received!</div>
+        <div class="modal-sub">Our team will call you back shortly to confirm.</div>
+      </div>
+      <div style="background: var(--cream); padding: 20px; border-radius: 4px; margin-bottom: 20px; font-size: 14px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div><strong>Name:</strong> ${escapeHTML(b.name)}</div>
+          <div><strong>Phone:</strong> ${escapeHTML(b.phone)}</div>
+          <div><strong>Service:</strong> ${TYPE_LABEL[b.type]}</div>
+          <div><strong>Category:</strong> ${escapeHTML(b.category)}</div>
+        </div>
+      </div>
+      <p style="text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 20px;">Reference: <span class="font-mono">${b.id.slice(-8).toUpperCase()}</span></p>
+      <div style="text-align: center;">
+        <button class="btn-primary" onclick="this.closest('.modal-backdrop').remove()">Done</button>
+      </div>
+    </div>
+  </div>`;
+  document.body.insertAdjacentHTML('beforeend', html);
+}
+
+/* ========================== ADMIN LOGIN ========================== */
+function openAdminLogin() {
+  const html = `
+  <div class="modal-backdrop" id="login-modal" onclick="if(event.target===this) closeLoginModal()">
+    <div class="modal-box" style="position:relative;">
+      <button class="modal-close" onclick="closeLoginModal()">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div style="text-align:center; margin-bottom: 24px;">
+        <div style="width:64px; height:64px; margin: 0 auto 16px;">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="loginGold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E8C547"/><stop offset="100%" stop-color="#8B7339"/></linearGradient></defs>
+            <path d="M 25 28 L 30 18 L 38 26 L 50 14 L 62 26 L 70 18 L 75 28 L 75 33 L 25 33 Z" fill="url(#loginGold)"/>
+            <circle cx="50" cy="55" r="22" fill="#0A0A0A" stroke="url(#loginGold)" stroke-width="2"/>
+            <text x="50" y="63" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="26" font-weight="700" fill="url(#loginGold)">SV</text>
+            <path d="M 22 82 L 50 78 L 78 82 L 78 92 L 50 88 L 22 92 Z" fill="url(#loginGold)"/>
+          </svg>
+        </div>
+        <div class="modal-title">Admin Portal</div>
+        <div class="modal-sub">Sarvavahana Operations Console</div>
+      </div>
+      <form onsubmit="attemptLogin(event)">
+        <div class="form-field" style="margin-bottom: 16px;">
+          <label class="form-label">Admin Email</label>
+          <input class="form-input" id="login-user" type="email" required value="${ADMIN_EMAIL_DEFAULT.startsWith('__') ? '' : escapeHTML(ADMIN_EMAIL_DEFAULT)}" placeholder="you@example.com" autofocus>
+        </div>
+        <div class="form-field" style="margin-bottom: 20px;">
+          <label class="form-label">Password</label>
+          <input class="form-input" id="login-pass" type="password" required>
+        </div>
+        <div id="login-error" style="color: var(--danger); font-size: 13px; margin-bottom: 16px; display:none;"></div>
+        <button class="btn-primary" type="submit" style="width:100%; justify-content:center;">Sign In</button>
+        <p style="font-size: 11px; color: var(--muted); text-align:center; margin-top: 16px; letter-spacing: 0.05em;">Use the admin user created in Supabase Auth.</p>
+      </form>
+    </div>
+  </div>`;
+  document.body.insertAdjacentHTML('beforeend', html);
+}
+
+function closeLoginModal() {
+  const m = document.getElementById('login-modal');
+  if (m) m.remove();
+}
+
+async function attemptLogin(e) {
+  e.preventDefault();
+  if (!requireSupabase()) return;
+  const u = document.getElementById('login-user').value.trim();
+  const p = document.getElementById('login-pass').value;
+  const err = document.getElementById('login-error');
+  err.style.display = 'none';
+  const { error } = await db.auth.signInWithPassword({ email: u, password: p });
+  if (error) {
+    err.textContent = 'Incorrect admin email or password.';
+    err.style.display = 'block';
+    return;
+  }
+  await loadAll();
+  closeLoginModal();
+  enterAdmin();
+}
+
+function enterAdmin() {
+  STATE.view = 'admin';
+  document.getElementById('public-view').classList.add('hidden');
+  document.getElementById('admin-view').classList.remove('hidden');
+  renderAdmin();
+}
+
+async function logoutAdmin() {
+  if (!confirm('Sign out of admin panel?')) return;
+  if (db) await db.auth.signOut();
+  STATE.view = 'public';
+  STATE.selectedBookingId = null;
+  document.getElementById('public-view').classList.remove('hidden');
+  document.getElementById('admin-view').classList.add('hidden');
+}
+
+/* ========================== ADMIN: RENDER ========================== */
+function renderAdmin() {
+  // page title
+  document.getElementById('admin-page-title').textContent =
+    STATE.adminView === 'inbox' ? 'Inbox' : 'Earnings';
+
+  // nav active (both sidebar and bottom nav)
+  document.querySelectorAll('[data-admin-view]').forEach(n => {
+    n.classList.toggle('active', n.dataset.adminView === STATE.adminView);
+  });
+
+  // nav badge (unread count)
+  const unread = STATE.bookings.filter(b => !b.read).length;
+  const badge = document.getElementById('nav-badge');
+  if (unread > 0) {
+    badge.textContent = unread;
+    badge.style.display = 'inline-block';
+  } else {
+    badge.style.display = 'none';
+  }
+
+  // clock
+  document.getElementById('admin-clock').textContent =
+    new Date().toLocaleString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+
+  // dashboard cards
+  renderDashCards();
+
+  // main content
+  if (STATE.adminView === 'inbox') {
+    renderInbox();
+  } else {
+    renderEarnings();
+  }
+}
+
+function renderDashCards() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const month = today.getMonth();
+  const year = today.getFullYear();
+
+  const newCount = STATE.bookings.filter(b => b.status === 'new').length;
+  const todayPickups = STATE.bookings.filter(b => {
+    if (!b.pickupDate) return false;
+    const d = new Date(b.pickupDate);
+    return d.toDateString() === new Date().toDateString();
+  }).length;
+  const pendingCallback = STATE.bookings.filter(b =>
+    b.status === 'new' || b.status === 'contacted' || b.status === 'quoted'
+  ).length;
+  const monthEarnings = STATE.bookings
+    .filter(b => {
+      if (b.status !== 'completed' || !b.completedDate) return false;
+      const d = new Date(b.completedDate);
+      return d.getMonth() === month && d.getFullYear() === year;
+    })
+    .reduce((sum, b) => sum + (Number(b.total) || 0), 0);
+
+  document.getElementById('dash-cards').innerHTML = `
+    <div class="dash-card featured">
+      <div class="dash-label">This Month's Earnings</div>
+      <div class="dash-value">${formatINR(monthEarnings)}</div>
+      <div class="dash-sub">${new Date().toLocaleString('en-IN', { month: 'long', year: 'numeric' })}</div>
+    </div>
+    <div class="dash-card">
+      <div class="dash-label">New Bookings</div>
+      <div class="dash-value">${newCount}</div>
+      <div class="dash-sub">awaiting first contact</div>
+    </div>
+    <div class="dash-card">
+      <div class="dash-label">Today's Pickups</div>
+      <div class="dash-value">${todayPickups}</div>
+      <div class="dash-sub">scheduled for today</div>
+    </div>
+    <div class="dash-card">
+      <div class="dash-label">Pending Callbacks</div>
+      <div class="dash-value">${pendingCallback}</div>
+      <div class="dash-sub">across all stages</div>
+    </div>
+  `;
+}
+
+/* ===== INBOX ===== */
+function renderInbox() {
+  const wrap = document.getElementById('admin-content');
+  wrap.innerHTML = `
+    <div class="inbox-shell" id="inbox-shell" data-show="${STATE.mobileInboxView}">
+      <div class="inbox-list">
+        <div class="inbox-filters">
+          <input class="inbox-search" id="inbox-search" placeholder="Search by name, phone, or ID…" value="${escapeHTML(STATE.searchQuery)}">
+          <div class="inbox-chips">
+            ${['all','new','contacted','quoted','confirmed','completed'].map(s =>
+              `<button class="chip ${STATE.filterStatus===s?'active':''}" onclick="setStatusFilter('${s}')">${s==='all'?'All':STATUS_LABEL[s]||s}</button>`
+            ).join('')}
+          </div>
+          <div class="inbox-chips">
+            ${[['all','All Services'],['cars','Cars'],['buses','Buses'],['trucks','Trucks'],['farmhouses','Farmhouses']].map(([k,l]) =>
+              `<button class="chip ${STATE.filterType===k?'active':''}" onclick="setTypeFilter('${k}')">${l}</button>`
+            ).join('')}
+          </div>
+        </div>
+        <div class="inbox-items" id="inbox-items"></div>
+      </div>
+      <div class="detail-panel" id="detail-panel"></div>
+    </div>
+  `;
+
+  document.getElementById('inbox-search').addEventListener('input', e => {
+    STATE.searchQuery = e.target.value;
+    renderInboxItems();
+  });
+
+  renderInboxItems();
+  renderDetailPanel();
+}
+
+function getFilteredBookings() {
+  const q = STATE.searchQuery.toLowerCase().trim();
+  return STATE.bookings.filter(b => {
+    if (STATE.filterStatus !== 'all' && b.status !== STATE.filterStatus) return false;
+    if (STATE.filterType !== 'all' && b.type !== STATE.filterType) return false;
+    if (q) {
+      const blob = (b.name + ' ' + b.phone + ' ' + b.id + ' ' + (b.email||'') + ' ' + (b.category||'')).toLowerCase();
+      if (!blob.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderInboxItems() {
+  const list = getFilteredBookings();
+  const el = document.getElementById('inbox-items');
+  if (list.length === 0) {
+    el.innerHTML = `
+      <div class="inbox-empty">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <div>No bookings match the current filters.</div>
+      </div>`;
+    return;
+  }
+  el.innerHTML = list.map(b => `
+    <button class="inbox-item ${!b.read?'unread':''} ${STATE.selectedBookingId===b.id?'selected':''}" onclick="selectBooking('${b.id}')">
+      <div class="item-row">
+        <span class="item-name ${b.read?'read':''}">${escapeHTML(b.name)}</span>
+        <span class="item-time">${timeAgo(b.createdAt)}</span>
+      </div>
+      <div class="item-row">
+        <span class="item-meta">
+          <span class="item-type" style="background: ${TYPE_COLOR[b.type]}15; color: ${TYPE_COLOR[b.type]};">${TYPE_LABEL[b.type]}</span>
+          ${escapeHTML(b.category||'')}
+        </span>
+        <span class="status-pill status-${b.status}">${STATUS_LABEL[b.status]}</span>
+      </div>
+    </button>
+  `).join('');
+}
+
+function setStatusFilter(s) { STATE.filterStatus = s; renderInbox(); }
+function setTypeFilter(s) { STATE.filterType = s; renderInbox(); }
+
+async function selectBooking(id) {
+  STATE.selectedBookingId = id;
+  STATE.mobileInboxView = 'detail';
+  const shell = document.getElementById('inbox-shell');
+  if (shell) shell.setAttribute('data-show', 'detail');
+  const b = STATE.bookings.find(x => x.id === id);
+  if (b && !b.read) {
+    b.read = true;
+    await saveBooking(b);
+  }
+  renderInboxItems();
+  renderDetailPanel();
+  renderDashCards();
+  // update badge
+  const unread = STATE.bookings.filter(b => !b.read).length;
+  const badge = document.getElementById('nav-badge');
+  if (unread > 0) { badge.textContent = unread; badge.style.display = 'inline-block'; }
+  else { badge.style.display = 'none'; }
+  // scroll detail to top on mobile
+  const detailPanel = document.getElementById('detail-panel');
+  if (detailPanel) detailPanel.scrollTop = 0;
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function backToInboxList() {
+  STATE.mobileInboxView = 'list';
+  const shell = document.getElementById('inbox-shell');
+  if (shell) shell.setAttribute('data-show', 'list');
+}
+
+function renderDetailPanel() {
+  const el = document.getElementById('detail-panel');
+  const b = STATE.bookings.find(x => x.id === STATE.selectedBookingId);
+  if (!b) {
+    el.innerHTML = `
+      <div class="detail-empty">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--black); margin-bottom: 8px;">Select a booking</div>
+        <div style="font-size: 13px;">Choose a booking from the inbox to view full details and take action.</div>
+      </div>`;
+    return;
+  }
+
+  // customer history (same phone, other bookings)
+  const history = STATE.bookings.filter(x => x.phone === b.phone && x.id !== b.id);
+  const waMessage = encodeURIComponent(`Hi ${b.name}, this is Sarvavahana regarding your booking for ${b.category || TYPE_LABEL[b.type]}. We're reaching out to confirm the details.`);
+
+  el.innerHTML = `
+    <button class="mobile-back-btn" onclick="backToInboxList()">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      Back to Inbox
+    </button>
+    <div class="detail-head">
+      <div>
+        <div class="detail-name">${escapeHTML(b.name)}</div>
+        <div class="detail-id">${b.id.slice(-8).toUpperCase()} · ${formatDateTime(b.createdAt)}</div>
+        <div style="margin-top: 10px;">
+          <span class="status-pill status-${b.status}">${STATUS_LABEL[b.status]}</span>
+          <span class="item-type" style="background: ${TYPE_COLOR[b.type]}15; color: ${TYPE_COLOR[b.type]}; margin-left: 6px;">${TYPE_LABEL[b.type]}</span>
+        </div>
+      </div>
+      <div class="detail-actions">
+        <a class="action-icon-btn" href="tel:${b.phone}" title="Call ${b.phone}">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        </a>
+        <a class="action-icon-btn" href="https://wa.me/91${b.phone}?text=${waMessage}" target="_blank" title="WhatsApp">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M17.498 14.382c-.301-.15-1.767-.867-2.04-.966-.273-.101-.473-.15-.673.15-.197.295-.771.964-.944 1.162-.175.195-.349.21-.646.075-.3-.15-1.263-.465-2.403-1.485-.888-.795-1.484-1.77-1.66-2.07-.174-.3-.019-.465.13-.615.136-.135.301-.345.451-.523.146-.181.194-.301.297-.496.1-.21.049-.375-.025-.524-.075-.15-.672-1.62-.922-2.206-.24-.584-.487-.51-.672-.51-.172-.015-.371-.015-.571-.015-.2 0-.523.074-.797.359-.273.3-1.045 1.02-1.045 2.475s1.07 2.865 1.219 3.075c.149.18 2.105 3.195 5.1 4.485.714.3 1.27.48 1.704.629.714.227 1.365.195 1.88.121.574-.091 1.767-.721 2.016-1.426.255-.705.255-1.29.18-1.425-.074-.135-.27-.21-.57-.345m-5.446 7.443h-.016c-1.77 0-3.524-.48-5.055-1.38l-.36-.214-3.75.975 1.005-3.645-.239-.375a9.869 9.869 0 01-1.516-5.26c.002-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <button class="action-icon-btn" onclick="copyBookingDetails('${b.id}')" title="Copy details">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+        </button>
+        <button class="action-icon-btn" onclick="deleteBooking('${b.id}')" title="Delete">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-field">
+        <span class="detail-field-label">Phone</span>
+        <span class="detail-field-value font-mono">${escapeHTML(b.phone)}</span>
+      </div>
+      <div class="detail-field">
+        <span class="detail-field-label">Email</span>
+        <span class="detail-field-value">${escapeHTML(b.email || '—')}</span>
+      </div>
+      <div class="detail-field">
+        <span class="detail-field-label">${b.type === 'farmhouses' ? 'Occasion' : 'Category'}</span>
+        <span class="detail-field-value">${escapeHTML(b.category || '—')}</span>
+      </div>
+      <div class="detail-field">
+        <span class="detail-field-label">Days</span>
+        <span class="detail-field-value">${daysBetween(b.pickupDate, b.returnDate || b.pickupDate)}</span>
+      </div>
+      <div class="detail-field">
+        <span class="detail-field-label">${b.type === 'farmhouses' ? 'Event Date' : 'Pickup / Start'}</span>
+        <span class="detail-field-value">${formatDateTime(b.pickupDate)}</span>
+      </div>
+      <div class="detail-field">
+        <span class="detail-field-label">${b.type === 'farmhouses' ? 'End Date' : 'Return / Drop'}</span>
+        <span class="detail-field-value">${b.returnDate ? formatDateTime(b.returnDate) : '—'}</span>
+      </div>
+      <div class="detail-field ${b.dropLocation ? '' : 'full'}">
+        <span class="detail-field-label">${b.type === 'farmhouses' ? 'Preferred Area' : 'Pickup Location'}</span>
+        <span class="detail-field-value">${escapeHTML(b.pickupLocation || '—')}</span>
+      </div>
+      ${b.dropLocation ? `
+      <div class="detail-field">
+        <span class="detail-field-label">Drop Location</span>
+        <span class="detail-field-value">${escapeHTML(b.dropLocation)}</span>
+      </div>` : ''}
+      ${b.passengerCount ? `
+      <div class="detail-field">
+        <span class="detail-field-label">Passengers</span>
+        <span class="detail-field-value">${escapeHTML(b.passengerCount)}</span>
+      </div>` : ''}
+      ${b.guestCount ? `
+      <div class="detail-field">
+        <span class="detail-field-label">Guests</span>
+        <span class="detail-field-value">${escapeHTML(b.guestCount)}</span>
+      </div>` : ''}
+      ${b.goodsType ? `
+      <div class="detail-field full">
+        <span class="detail-field-label">Goods Type</span>
+        <span class="detail-field-value">${escapeHTML(b.goodsType)}</span>
+      </div>` : ''}
+      ${b.notes ? `
+      <div class="detail-field full">
+        <span class="detail-field-label">Customer Notes</span>
+        <span class="detail-field-value" style="font-weight: 400; font-style: italic; color: var(--muted);">"${escapeHTML(b.notes)}"</span>
+      </div>` : ''}
+    </div>
+
+    ${history.length > 0 ? `
+    <div class="detail-section">
+      <div class="section-title">Customer History <span style="font-size: 13px; color: var(--gold-dark); font-family: 'Manrope', sans-serif; font-weight: 600;">${history.length} previous booking${history.length>1?'s':''}</span></div>
+      ${history.slice(0, 5).map(h => `
+        <div class="history-note">
+          <div class="history-note-meta">${formatDate(h.createdAt)} · ${TYPE_LABEL[h.type]} · <span class="status-pill status-${h.status}" style="font-size: 9px; padding: 1px 6px;">${STATUS_LABEL[h.status]}</span></div>
+          <div>${escapeHTML(h.category || '')} — ${escapeHTML(h.pickupLocation || '')}${h.total ? ' · ' + formatINR(h.total) : ''}</div>
+        </div>
+      `).join('')}
+    </div>` : ''}
+
+    <div class="detail-section">
+      <div class="section-title">Status Pipeline</div>
+      <div class="status-pipeline">
+        ${STATUSES.map(s => `
+          <button class="pipeline-btn ${b.status===s?'active':''}" onclick="updateStatus('${b.id}','${s}')">${STATUS_LABEL[s]}</button>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="section-title">Internal Notes <span style="font-size: 11px; color: var(--muted); font-family: 'Manrope', sans-serif; font-weight: 500; letter-spacing: normal; text-transform: none;">(only admins see this)</span></div>
+      <textarea class="notes-textarea" id="notes-input" placeholder="e.g. Customer wants specifically Swift, called twice, will confirm tomorrow">${escapeHTML(b.internalNotes || '')}</textarea>
+      <button class="btn-ghost" style="margin-top:8px;" onclick="saveNotes('${b.id}')">Save Notes</button>
+    </div>
+
+    ${b.invoiceGenerated ? `
+    <div class="detail-section">
+      <div class="section-title">Invoice
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--gold-dark); font-weight: 600;">${b.invoiceNumber}</span>
+      </div>
+      <div class="calc-block" style="margin-top: 0;">
+        <div class="calc-row"><span>${b.days} day(s) × ${formatINR(b.perDayRate)}</span><span class="calc-val">${formatINR(b.subtotal)}</span></div>
+        ${b.discountPercent > 0 ? `<div class="calc-row text-success"><span>Discount (${b.discountPercent}%)</span><span class="calc-val">−${formatINR(b.discountAmount)}</span></div>` : ''}
+        ${b.extraCharges > 0 ? `<div class="calc-row"><span>${escapeHTML(b.extraDesc || 'Additional charges')}</span><span class="calc-val">${formatINR(b.extraCharges)}</span></div>` : ''}
+        <div class="calc-row total"><span>Total</span><span class="calc-val">${formatINR(b.total)}</span></div>
+        ${b.advance > 0 ? `<div class="calc-row" style="font-size: 13px; color: var(--muted);"><span>Advance received</span><span class="calc-val">${formatINR(b.advance)}</span></div>` : ''}
+        ${b.balance > 0 ? `<div class="calc-row" style="font-size: 13px; color: var(--warning);"><span>Balance due</span><span class="calc-val">${formatINR(b.balance)}</span></div>` : ''}
+      </div>
+    </div>` : ''}
+
+    <div class="detail-actions-row">
+      <button class="btn-primary" onclick="openInvoiceModal('${b.id}','quotation')">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        Generate Quotation
+      </button>
+      <button class="btn-primary" onclick="openInvoiceModal('${b.id}','invoice')">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/></svg>
+        ${b.invoiceGenerated ? 'Edit / Reprint Invoice' : 'Generate Invoice'}
+      </button>
+      ${b.status !== 'completed' ? `<button class="btn-secondary" onclick="markCompleted('${b.id}')">Mark as Completed</button>` : ''}
+    </div>
+  `;
+}
+
+async function updateStatus(id, status) {
+  const b = STATE.bookings.find(x => x.id === id);
+  if (!b) return;
+  if (b.status === status) return;
+  b.statusHistory = b.statusHistory || [];
+  b.statusHistory.push({ status, at: nowIso() });
+  b.status = status;
+  if (status === 'completed') {
+    b.completedDate = b.completedDate || nowIso();
+  }
+  await saveBooking(b);
+  renderInboxItems();
+  renderDetailPanel();
+  renderDashCards();
+}
+
+async function saveNotes(id) {
+  const b = STATE.bookings.find(x => x.id === id);
+  if (!b) return;
+  const val = document.getElementById('notes-input').value;
+  b.internalNotes = val;
+  await saveBooking(b);
+  flashMsg('Notes saved');
+}
+
+async function markCompleted(id) {
+  if (!confirm('Mark this booking as completed? This will count toward this month\'s earnings.')) return;
+  await updateStatus(id, 'completed');
+}
+
+async function deleteBooking(id) {
+  if (!confirm('Delete this booking permanently? This cannot be undone.')) return;
+  await removeBooking(id);
+  STATE.bookings = STATE.bookings.filter(b => b.id !== id);
+  if (STATE.selectedBookingId === id) STATE.selectedBookingId = null;
+  renderAdmin();
+}
+
+function copyBookingDetails(id) {
+  const b = STATE.bookings.find(x => x.id === id);
+  if (!b) return;
+  const text = `Sarvavahana Booking — ${b.id.slice(-8).toUpperCase()}
+Name: ${b.name}
+Phone: ${b.phone}
+Email: ${b.email || '—'}
+Service: ${TYPE_LABEL[b.type]} — ${b.category || ''}
+Pickup: ${formatDateTime(b.pickupDate)}
+Return: ${b.returnDate ? formatDateTime(b.returnDate) : '—'}
+Location: ${b.pickupLocation}${b.dropLocation ? ' → ' + b.dropLocation : ''}
+Notes: ${b.notes || '—'}`;
+  navigator.clipboard?.writeText(text);
+  flashMsg('Booking details copied');
+}
+
+function flashMsg(msg) {
+  const el = document.createElement('div');
+  el.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--black);color:var(--gold-bright);padding:12px 24px;border-radius:4px;z-index:200;font-size:13px;letter-spacing:0.05em;box-shadow:0 10px 30px rgba(0,0,0,0.3);animation:slideUp 0.3s ease;';
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2200);
+}
+
+/* ===== INVOICE MODAL ===== */
+let invoiceMode = 'invoice'; // or 'quotation'
+let invoiceBookingId = null;
+
+function openInvoiceModal(id, mode) {
+  const b = STATE.bookings.find(x => x.id === id);
+  if (!b) return;
+  invoiceBookingId = id;
+  invoiceMode = mode;
+
+  // initialize days from booking
+  const days = daysBetween(b.pickupDate, b.returnDate || b.pickupDate);
+
+  const html = `
+  <div class="modal-backdrop" id="invoice-modal-backdrop" onclick="if(event.target===this) closeInvoiceModal()">
+    <div class="modal-box xl" style="position:relative;">
+      <button class="modal-close" onclick="closeInvoiceModal()">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-header" style="text-align:left;">
+        <div class="modal-title">${mode === 'invoice' ? 'Generate Invoice' : 'Generate Quotation'}</div>
+        <div class="modal-sub">For ${escapeHTML(b.name)} — ${TYPE_LABEL[b.type]} (${escapeHTML(b.category||'')})</div>
+      </div>
+
+      <div class="invoice-form">
+        <div class="form-grid" style="margin-bottom: 16px;">
+          <div class="form-field">
+            <label class="form-label">Per-Day Rate (₹)</label>
+            <input class="form-input" id="inv-rate" type="number" min="0" step="100" value="${b.perDayRate || ''}" placeholder="e.g. 2000" oninput="recalcInvoice()">
+          </div>
+          <div class="form-field">
+            <label class="form-label">Number of Days <span style="font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--gold-dark);">(auto from dates)</span></label>
+            <input class="form-input" id="inv-days" type="number" min="1" value="${days}" oninput="recalcInvoice()">
+          </div>
+          <div class="form-field">
+            <label class="form-label">Discount %</label>
+            <input class="form-input" id="inv-discount" type="number" min="0" max="100" step="0.5" value="${b.discountPercent || 0}" placeholder="e.g. 10" oninput="recalcInvoice()">
+          </div>
+          <div class="form-field">
+            <label class="form-label">Extra Charges Description</label>
+            <input class="form-input" id="inv-extra-desc" value="${escapeHTML(b.extraDesc || '')}" placeholder="e.g. Driver bata, extra km, fuel">
+          </div>
+          <div class="form-field">
+            <label class="form-label">Extra Charges Amount (₹)</label>
+            <input class="form-input" id="inv-extra-amt" type="number" min="0" step="100" value="${b.extraCharges || 0}" oninput="recalcInvoice()">
+          </div>
+        </div>
+
+        <div class="calc-block" id="calc-preview"></div>
+
+        ${mode === 'invoice' ? `
+        <div class="form-grid" style="margin-top: 20px;">
+          <div class="form-field">
+            <label class="form-label">Advance Received (₹)</label>
+            <input class="form-input" id="inv-advance" type="number" min="0" step="100" value="${b.advance || 0}" oninput="recalcInvoice()">
+          </div>
+          <div class="form-field">
+            <label class="form-label">Payment Mode</label>
+            <select class="form-select" id="inv-pmode">
+              <option value="">Choose mode…</option>
+              <option ${b.paymentMode==='Cash'?'selected':''}>Cash</option>
+              <option ${b.paymentMode==='UPI'?'selected':''}>UPI</option>
+              <option ${b.paymentMode==='Bank Transfer'?'selected':''}>Bank Transfer</option>
+              <option ${b.paymentMode==='Card'?'selected':''}>Card</option>
+            </select>
+          </div>
+        </div>
+        ` : ''}
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeInvoiceModal()">Cancel</button>
+        <button class="btn-secondary" onclick="saveInvoiceData()">Save Draft</button>
+        <button class="btn-primary" onclick="previewAndPrint()">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print / Save as PDF
+        </button>
+      </div>
+    </div>
+  </div>`;
+  document.body.insertAdjacentHTML('beforeend', html);
+  recalcInvoice();
+}
+
+function closeInvoiceModal() {
+  const m = document.getElementById('invoice-modal-backdrop');
+  if (m) m.remove();
+}
+
+function recalcInvoice() {
+  const rate = parseFloat(document.getElementById('inv-rate')?.value) || 0;
+  const days = parseFloat(document.getElementById('inv-days')?.value) || 0;
+  const discount = parseFloat(document.getElementById('inv-discount')?.value) || 0;
+  const extra = parseFloat(document.getElementById('inv-extra-amt')?.value) || 0;
+  const advance = parseFloat(document.getElementById('inv-advance')?.value) || 0;
+
+  const subtotal = rate * days;
+  const discountAmount = subtotal * (discount / 100);
+  const total = subtotal - discountAmount + extra;
+  const balance = Math.max(0, total - advance);
+
+  const preview = document.getElementById('calc-preview');
+  if (!preview) return;
+  preview.innerHTML = `
+    <div class="calc-row"><span>${days} day(s) × ${formatINR(rate)}</span><span class="calc-val">${formatINR(subtotal)}</span></div>
+    ${discount > 0 ? `<div class="calc-row text-success"><span>Discount (${discount}%)</span><span class="calc-val">−${formatINR(discountAmount)}</span></div>` : ''}
+    ${extra > 0 ? `<div class="calc-row"><span>${escapeHTML(document.getElementById('inv-extra-desc')?.value || 'Additional charges')}</span><span class="calc-val">${formatINR(extra)}</span></div>` : ''}
+    <div class="calc-row total"><span>${invoiceMode === 'invoice' ? 'Total Payable' : 'Quoted Total'}</span><span class="calc-val">${formatINR(total)}</span></div>
+    ${invoiceMode === 'invoice' && advance > 0 ? `
+      <div class="calc-row" style="font-size: 13px; color: var(--muted);"><span>Advance received</span><span class="calc-val">${formatINR(advance)}</span></div>
+      <div class="calc-row" style="font-size: 14px; color: var(--warning); font-weight: 600;"><span>Balance due</span><span class="calc-val">${formatINR(balance)}</span></div>
+    ` : ''}
+  `;
+}
+
+function gatherInvoiceData() {
+  const rate = parseFloat(document.getElementById('inv-rate')?.value) || 0;
+  const days = parseFloat(document.getElementById('inv-days')?.value) || 0;
+  const discount = parseFloat(document.getElementById('inv-discount')?.value) || 0;
+  const extraDesc = document.getElementById('inv-extra-desc')?.value || '';
+  const extra = parseFloat(document.getElementById('inv-extra-amt')?.value) || 0;
+  const advance = parseFloat(document.getElementById('inv-advance')?.value) || 0;
+  const pmode = document.getElementById('inv-pmode')?.value || '';
+
+  const subtotal = rate * days;
+  const discountAmount = subtotal * (discount / 100);
+  const total = subtotal - discountAmount + extra;
+  const balance = Math.max(0, total - advance);
+
+  return { rate, days, discount, extraDesc, extra, advance, pmode, subtotal, discountAmount, total, balance };
+}
+
+async function saveInvoiceData() {
+  const b = STATE.bookings.find(x => x.id === invoiceBookingId);
+  if (!b) return;
+  const d = gatherInvoiceData();
+  b.perDayRate = d.rate;
+  b.days = d.days;
+  b.discountPercent = d.discount;
+  b.discountAmount = d.discountAmount;
+  b.extraDesc = d.extraDesc;
+  b.extraCharges = d.extra;
+  b.subtotal = d.subtotal;
+  b.total = d.total;
+  b.advance = d.advance;
+  b.balance = d.balance;
+  b.paymentMode = d.pmode;
+  await saveBooking(b);
+  flashMsg('Draft saved');
+}
+
+async function previewAndPrint() {
+  const b = STATE.bookings.find(x => x.id === invoiceBookingId);
+  if (!b) return;
+  const d = gatherInvoiceData();
+
+  if (d.rate <= 0 || d.days <= 0) {
+    alert('Please enter a per-day rate and number of days.');
+    return;
+  }
+
+  // commit data
+  b.perDayRate = d.rate;
+  b.days = d.days;
+  b.discountPercent = d.discount;
+  b.discountAmount = d.discountAmount;
+  b.extraDesc = d.extraDesc;
+  b.extraCharges = d.extra;
+  b.subtotal = d.subtotal;
+  b.total = d.total;
+  b.advance = d.advance;
+  b.balance = d.balance;
+  b.paymentMode = d.pmode;
+
+  if (invoiceMode === 'invoice') {
+    if (!b.invoiceNumber) {
+      b.invoiceNumber = nextInvoiceNumber();
+      b.invoiceDate = nowIso();
+    }
+    b.invoiceGenerated = true;
+    // auto-advance status
+    if (b.status === 'new' || b.status === 'contacted') {
+      b.status = 'confirmed';
+      b.statusHistory = b.statusHistory || [];
+      b.statusHistory.push({ status: 'confirmed', at: nowIso(), note: 'Invoice generated' });
+    }
+  }
+  await saveBooking(b);
+
+  // render print invoice
+  buildPrintInvoice(b, invoiceMode);
+
+  // trigger print
+  window.print();
+
+  closeInvoiceModal();
+  renderInbox();
+}
+
+function buildPrintInvoice(b, mode) {
+  const docTitle = mode === 'invoice' ? 'INVOICE' : 'QUOTATION';
+  const docNumber = mode === 'invoice'
+    ? b.invoiceNumber
+    : 'QT-' + new Date().getFullYear() + '-' + b.id.slice(-6).toUpperCase();
+  const docDate = formatDate(mode === 'invoice' ? (b.invoiceDate || nowIso()) : nowIso());
+
+  const serviceDesc = `${TYPE_LABEL[b.type]}${b.category ? ' — ' + b.category : ''}`;
+  const periodDesc = b.returnDate
+    ? `${formatDate(b.pickupDate)} → ${formatDate(b.returnDate)}`
+    : formatDate(b.pickupDate);
+
+  const lineItems = [];
+  lineItems.push({
+    desc: serviceDesc,
+    sub: `${periodDesc}${b.pickupLocation ? ' · ' + b.pickupLocation : ''}${b.dropLocation ? ' → ' + b.dropLocation : ''}`,
+    qty: b.days,
+    rate: b.perDayRate,
+    amount: b.subtotal,
+  });
+  if (b.extraCharges > 0) {
+    lineItems.push({
+      desc: b.extraDesc || 'Additional Charges',
+      sub: '',
+      qty: 1,
+      rate: b.extraCharges,
+      amount: b.extraCharges,
+    });
+  }
+
+  const html = `
+  <div class="invoice-doc">
+    <div class="invoice-header">
+      <div class="invoice-brand-block">
+        <div class="invoice-brand-logo">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="invGold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E8C547"/><stop offset="100%" stop-color="#8B7339"/></linearGradient></defs>
+            <path d="M 25 28 L 30 18 L 38 26 L 50 14 L 62 26 L 70 18 L 75 28 L 75 33 L 25 33 Z" fill="url(#invGold)"/>
+            <circle cx="50" cy="55" r="22" fill="#0A0A0A" stroke="url(#invGold)" stroke-width="2"/>
+            <text x="50" y="63" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="26" font-weight="700" fill="url(#invGold)">SV</text>
+            <path d="M 22 82 L 50 78 L 78 82 L 78 92 L 50 88 L 22 92 Z" fill="url(#invGold)"/>
+          </svg>
+        </div>
+        <div>
+          <div class="invoice-brand-name">SARVAVAHANA</div>
+          <div class="invoice-brand-tag">Self Drive · Buses · Trucks · Farmhouses</div>
+        </div>
+      </div>
+      <div class="invoice-contact">
+        <div><span class="label">Office:</span> 9063232422</div>
+        <div><span class="label">Cell:</span> 7075267063 / 7386772213</div>
+        <div style="margin-top:4px;">B.N Reddy Nagar, Vanasthalipuram</div>
+        <div>Hyderabad – 500070</div>
+      </div>
+    </div>
+
+    <div class="invoice-title-row">
+      <div class="invoice-doc-title">${docTitle}</div>
+      <div class="invoice-meta">
+        <div><span class="label" style="color:#555;">No.</span> <span class="num">${docNumber}</span></div>
+        <div><span class="label" style="color:#555;">Date</span> ${docDate}</div>
+        ${mode === 'quotation' ? `<div style="margin-top:4px; color:#8B7339; font-style:italic;">Valid for 7 days</div>` : ''}
+      </div>
+    </div>
+
+    <div class="invoice-parties">
+      <div class="party-block">
+        <div class="party-label">${mode === 'invoice' ? 'Billed To' : 'Quote For'}</div>
+        <div class="party-name">${escapeHTML(b.name)}</div>
+        <div class="party-detail">${escapeHTML(b.phone)}${b.email ? ' · ' + escapeHTML(b.email) : ''}</div>
+      </div>
+      <div class="party-block">
+        <div class="party-label">Booking Reference</div>
+        <div class="party-name" style="font-family:'JetBrains Mono', monospace; font-size: 13px;">${b.id.slice(-8).toUpperCase()}</div>
+        <div class="party-detail">Created ${formatDate(b.createdAt)}</div>
+      </div>
+    </div>
+
+    <table class="invoice-table">
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th class="c">Days / Qty</th>
+          <th class="r">Rate</th>
+          <th class="r">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${lineItems.map(li => `
+          <tr>
+            <td>
+              <div style="font-weight:600;">${escapeHTML(li.desc)}</div>
+              ${li.sub ? `<div style="font-size:11px; color:#777; margin-top:3px;">${escapeHTML(li.sub)}</div>` : ''}
+            </td>
+            <td class="c mono">${li.qty}</td>
+            <td class="r mono">${formatINR(li.rate)}</td>
+            <td class="r mono">${formatINR(li.amount)}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+
+    <div class="invoice-totals">
+      <div class="totals-block">
+        <div class="totals-row line"><span>Subtotal</span><span class="v">${formatINR(b.subtotal)}</span></div>
+        ${b.discountPercent > 0 ? `<div class="totals-row line" style="color:#2E7D32;"><span>Discount (${b.discountPercent}%)</span><span class="v">−${formatINR(b.discountAmount)}</span></div>` : ''}
+        ${b.extraCharges > 0 ? `<div class="totals-row line"><span>${escapeHTML(b.extraDesc || 'Extras')}</span><span class="v">${formatINR(b.extraCharges)}</span></div>` : ''}
+        <div class="totals-row grand"><span>${mode === 'invoice' ? 'TOTAL PAYABLE' : 'QUOTED TOTAL'}</span><span class="v">${formatINR(b.total)}</span></div>
+      </div>
+    </div>
+
+    ${mode === 'invoice' && (b.advance > 0 || b.balance > 0) ? `
+    <div class="payment-block">
+      <div class="payment-card">
+        <div class="payment-label">Advance Received${b.paymentMode ? ' · ' + escapeHTML(b.paymentMode) : ''}</div>
+        <div class="payment-value">${formatINR(b.advance)}</div>
+      </div>
+      <div class="payment-card" style="border-left-color:#C62828;">
+        <div class="payment-label" style="color:#C62828;">Balance Due</div>
+        <div class="payment-value" style="color:#C62828;">${formatINR(b.balance)}</div>
+      </div>
+    </div>` : ''}
+
+    <div class="invoice-notes">
+      <strong>Terms &amp; Notes:</strong>
+      ${mode === 'invoice'
+        ? '• Balance to be settled before service completion. <br>• For self-drive: fuel, tolls, and damages are extra. <br>• Cancellation within 24 hours of pickup incurs charges. <br>• For any queries, call us on the numbers above.'
+        : '• This is a quotation, not a confirmed booking. <br>• Prices valid for 7 days from the date above. <br>• Final invoice will be issued post-confirmation. <br>• To confirm this booking, call us on the numbers above.'
+      }
+    </div>
+
+    <div class="invoice-footer">
+      Thank you for choosing Sarvavahana — your trusted partner in mobility &amp; hospitality.
+    </div>
+  </div>
+  `;
+
+  document.getElementById('print-invoice').innerHTML = html;
+}
+
+/* ===== EARNINGS ===== */
+function renderEarnings() {
+  const wrap = document.getElementById('admin-content');
+
+  const now = new Date();
+  const curMonth = now.getMonth();
+  const curYear = now.getFullYear();
+
+  const completed = STATE.bookings.filter(b => b.status === 'completed' && b.completedDate);
+  const monthMap = {};
+  completed.forEach(b => {
+    const d = new Date(b.completedDate);
+    const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    if (!monthMap[key]) monthMap[key] = { amount: 0, count: 0, date: d };
+    monthMap[key].amount += Number(b.total) || 0;
+    monthMap[key].count += 1;
+  });
+
+  const sortedMonths = Object.keys(monthMap).sort().reverse();
+  const monthTotal = monthMap[curYear + '-' + String(curMonth + 1).padStart(2, '0')]?.amount || 0;
+  const monthCount = monthMap[curYear + '-' + String(curMonth + 1).padStart(2, '0')]?.count || 0;
+
+  const yearTotal = completed
+    .filter(b => new Date(b.completedDate).getFullYear() === curYear)
+    .reduce((s, b) => s + (Number(b.total) || 0), 0);
+
+  // category split for current year
+  const catSplit = { cars: 0, buses: 0, trucks: 0, farmhouses: 0 };
+  completed
+    .filter(b => new Date(b.completedDate).getFullYear() === curYear)
+    .forEach(b => { catSplit[b.type] += Number(b.total) || 0; });
+
+  // last 6 months for chart
+  const chartData = [];
+  for (let i = 5; i >= 0; i--) {
+    const d = new Date(curYear, curMonth - i, 1);
+    const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    chartData.push({
+      label: d.toLocaleString('en-IN', { month: 'short' }),
+      amount: monthMap[key]?.amount || 0,
+    });
+  }
+  const chartMax = Math.max(...chartData.map(d => d.amount), 1);
+
+  wrap.innerHTML = `
+    <div class="earnings-shell">
+      <div class="earnings-hero">
+        <div class="earnings-hero-label">${now.toLocaleString('en-IN', { month: 'long', year: 'numeric' })} earnings so far</div>
+        <div class="earnings-hero-value">${formatINR(monthTotal)}</div>
+        <div class="earnings-hero-sub">${monthCount} completed booking${monthCount !== 1 ? 's' : ''} this month · ${formatINR(yearTotal)} earned in ${curYear} total</div>
+      </div>
+
+      <div class="earnings-grid">
+        <div class="earnings-card">
+          <div class="earnings-card-title">Last 6 Months</div>
+          <div class="earnings-card-sub">Hover bars to see exact amounts</div>
+          <div class="chart-shell">
+            ${chartData.map(d => `
+              <div class="bar-col">
+                <div class="bar-fill-wrap">
+                  <div class="bar-fill" style="height: ${(d.amount / chartMax * 100)}%;" data-amt="${formatINR(d.amount)}"></div>
+                </div>
+                <div class="bar-label">${d.label}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="earnings-card">
+          <div class="earnings-card-title">${curYear} Split by Service</div>
+          <div class="earnings-card-sub">Where the year's revenue came from</div>
+          ${Object.entries(catSplit).map(([k, v]) => `
+            <div class="split-row">
+              <div class="split-name">
+                <span class="split-dot" style="background: ${TYPE_COLOR[k]};"></span>
+                ${TYPE_LABEL[k]}s
+              </div>
+              <div class="split-amt">${formatINR(v)}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="earnings-card" style="margin-top: 24px;">
+        <div class="earnings-card-title">Month-by-Month History</div>
+        <div class="earnings-card-sub">Earnings from completed bookings, attributed to month of completion</div>
+        ${sortedMonths.length === 0
+          ? `<div style="text-align:center; padding: 40px 20px; color: var(--muted);">No completed bookings yet. Mark bookings as "Completed" after the customer's trip ends to track earnings.</div>`
+          : `<div class="month-list">
+              ${sortedMonths.map(key => {
+                const m = monthMap[key];
+                return `
+                <div class="month-row">
+                  <div class="month-name">${m.date.toLocaleString('en-IN', { month: 'long', year: 'numeric' })}</div>
+                  <div class="month-count">${m.count} booking${m.count > 1 ? 's' : ''}</div>
+                  <div class="month-amount">${formatINR(m.amount)}</div>
+                </div>`;
+              }).join('')}
+            </div>`
+        }
+      </div>
+    </div>
+  `;
+}
+
+/* ===== ADMIN VIEW SWITCHING ===== */
+function switchAdminView(v) {
+  STATE.adminView = v;
+  STATE.mobileInboxView = 'list';
+  STATE.selectedBookingId = null;
+  renderAdmin();
+}
+
+/* ========================== BOOTSTRAP ========================== */
+async function init() {
+  renderTabContent();
+  if (db) {
+    const { data } = await db.auth.getSession();
+    if (data?.session) {
+      await loadAll();
+      enterAdmin();
+    }
+  }
+  // Refresh admin data for multi-tab/multi-user sync.
+  setInterval(async () => {
+    if (STATE.view === 'admin' && db) {
+      try {
+        const oldSig = JSON.stringify(STATE.bookings.map(x => x.id + x.status + (x.read ? 'r' : 'u') + (x.total || 0)));
+        await loadAll();
+        const newSig = JSON.stringify(STATE.bookings.map(x => x.id + x.status + (x.read ? 'r' : 'u') + (x.total || 0)));
+        if (oldSig !== newSig) {
+          renderAdmin();
+        }
+      } catch {}
+    }
+  }, 8000);
+}
+
+init();
+</script>
+</body>
+</html>
