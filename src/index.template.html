@@ -677,6 +677,7 @@ a { color: inherit; text-decoration: none; }
 .status-confirmed { background: #E8F5E9; color: var(--success); }
 .status-active { background: #FFF8E1; color: #F57F17; }
 .status-completed { background: var(--cream-dark); color: var(--gold-dark); }
+.status-paid { background: var(--black); color: var(--gold-bright); }
 .status-cancelled { background: var(--danger-soft); color: var(--danger); }
 
 .inbox-empty {
@@ -1706,7 +1707,7 @@ const CAR_CATEGORIES = ['Hatch Back', 'Mini SUV', 'MUV (Innova)', 'Sedan'];
 const BUS_TYPES = ['Force Traveller', 'Swaraj Mazda', 'Mini Sleeper', '40-Seater Bus'];
 const TRUCK_TYPES = ['Tata Ace (Chota Hathi)', 'Tata 407', 'Eicher Canter', '14-Feet Truck', '17-Feet Truck', '20-Feet Container'];
 
-const STATUSES = ['new', 'contacted', 'quoted', 'confirmed', 'active', 'completed', 'cancelled'];
+const STATUSES = ['new', 'contacted', 'quoted', 'confirmed', 'active', 'completed', 'paid', 'cancelled'];
 const STATUS_LABEL = {
   new: 'New',
   contacted: 'Contacted',
@@ -1714,6 +1715,7 @@ const STATUS_LABEL = {
   confirmed: 'Confirmed',
   active: 'Active',
   completed: 'Completed',
+  paid: 'Paid',
   cancelled: 'Cancelled',
 };
 
@@ -2191,6 +2193,7 @@ async function submitBooking(e, type) {
     invoiceDate: '',
     invoiceGenerated: false,
     completedDate: '',
+    paidDate: '',
   };
 
   const saved = await insertBooking(booking);
@@ -2358,8 +2361,8 @@ function renderDashCards() {
   ).length;
   const monthEarnings = STATE.bookings
     .filter(b => {
-      if (b.status !== 'completed' || !b.completedDate) return false;
-      const d = new Date(b.completedDate);
+      if (b.status !== 'paid' || !b.paidDate) return false;
+      const d = new Date(b.paidDate);
       return d.getMonth() === month && d.getFullYear() === year;
     })
     .reduce((sum, b) => sum + (Number(b.total) || 0), 0);
@@ -2397,7 +2400,7 @@ function renderInbox() {
         <div class="inbox-filters">
           <input class="inbox-search" id="inbox-search" placeholder="Search by name, phone, or ID…" value="${escapeHTML(STATE.searchQuery)}">
           <div class="inbox-chips">
-            ${['all','new','contacted','quoted','confirmed','completed'].map(s =>
+            ${['all','new','contacted','quoted','confirmed','active','completed','paid'].map(s =>
               `<button class="chip ${STATE.filterStatus===s?'active':''}" onclick="setStatusFilter('${s}')">${s==='all'?'All':STATUS_LABEL[s]||s}</button>`
             ).join('')}
           </div>
@@ -2649,17 +2652,49 @@ function renderDetailPanel() {
         <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/></svg>
         ${b.invoiceGenerated ? 'Edit / Reprint Invoice' : 'Generate Invoice'}
       </button>
-      ${b.status !== 'completed' ? `<button class="btn-secondary" onclick="markCompleted('${b.id}')">Mark as Completed</button>` : ''}
+      <button class="btn-primary" onclick="openInvoiceModal('${b.id}','final')">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Final Bill
+      </button>
+      ${b.status !== 'completed' && b.status !== 'paid' ? `<button class="btn-secondary" onclick="markCompleted('${b.id}')">Mark as Completed</button>` : ''}
+      ${b.status !== 'paid' ? `<button class="btn-secondary" onclick="markPaid('${b.id}')">Paid</button>` : ''}
     </div>
   `;
+}
+
+function finalizePaidBooking(b) {
+  const paidAt = nowIso();
+  const total = Number(b.total) || 0;
+  if (!b.invoiceNumber) {
+    b.invoiceNumber = nextInvoiceNumber();
+    b.invoiceDate = paidAt;
+  }
+  b.invoiceGenerated = true;
+  b.completedDate = b.completedDate || paidAt;
+  b.paidDate = b.paidDate || paidAt;
+  b.advance = total;
+  b.balance = 0;
 }
 
 async function updateStatus(id, status) {
   const b = STATE.bookings.find(x => x.id === id);
   if (!b) return;
   if (b.status === status) return;
+  if (status === 'paid') {
+    const total = Number(b.total) || 0;
+    if (total <= 0) {
+      alert('Please generate an invoice or final bill with a total before marking this booking as Paid.');
+      return;
+    }
+    if (!confirm("Mark this booking as Paid? This will finalize payment and add it to this month's earnings.")) return;
+    finalizePaidBooking(b);
+  }
   b.statusHistory = b.statusHistory || [];
-  b.statusHistory.push({ status, at: nowIso() });
+  b.statusHistory.push({
+    status,
+    at: nowIso(),
+    note: status === 'paid' ? 'Payment received and finalized' : undefined,
+  });
   b.status = status;
   if (status === 'completed') {
     b.completedDate = b.completedDate || nowIso();
@@ -2680,8 +2715,12 @@ async function saveNotes(id) {
 }
 
 async function markCompleted(id) {
-  if (!confirm('Mark this booking as completed? This will count toward this month\'s earnings.')) return;
+  if (!confirm('Mark this booking as completed? Earnings will be counted only after it is marked Paid.')) return;
   await updateStatus(id, 'completed');
+}
+
+async function markPaid(id) {
+  await updateStatus(id, 'paid');
 }
 
 async function deleteBooking(id) {
@@ -2717,8 +2756,14 @@ function flashMsg(msg) {
 }
 
 /* ===== INVOICE MODAL ===== */
-let invoiceMode = 'invoice'; // or 'quotation'
+let invoiceMode = 'invoice'; // 'quotation', 'invoice', or 'final'
 let invoiceBookingId = null;
+
+function documentModeLabel(mode) {
+  if (mode === 'quotation') return 'Quotation';
+  if (mode === 'final') return 'Final Bill';
+  return 'Invoice';
+}
 
 function openInvoiceModal(id, mode) {
   const b = STATE.bookings.find(x => x.id === id);
@@ -2736,7 +2781,7 @@ function openInvoiceModal(id, mode) {
         <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
       <div class="modal-header" style="text-align:left;">
-        <div class="modal-title">${mode === 'invoice' ? 'Generate Invoice' : 'Generate Quotation'}</div>
+        <div class="modal-title">Generate ${documentModeLabel(mode)}</div>
         <div class="modal-sub">For ${escapeHTML(b.name)} — ${TYPE_LABEL[b.type]} (${escapeHTML(b.category||'')})</div>
       </div>
 
@@ -2766,11 +2811,11 @@ function openInvoiceModal(id, mode) {
 
         <div class="calc-block" id="calc-preview"></div>
 
-        ${mode === 'invoice' ? `
+        ${mode !== 'quotation' ? `
         <div class="form-grid" style="margin-top: 20px;">
           <div class="form-field">
-            <label class="form-label">Advance Received (₹)</label>
-            <input class="form-input" id="inv-advance" type="number" min="0" step="100" value="${b.advance || 0}" oninput="recalcInvoice()">
+            <label class="form-label">${mode === 'final' ? 'Amount Paid (₹)' : 'Advance Received (₹)'}</label>
+            <input class="form-input" id="inv-advance" type="number" min="0" step="100" value="${mode === 'final' ? (b.total || '') : (b.advance || 0)}" oninput="recalcInvoice()">
           </div>
           <div class="form-field">
             <label class="form-label">Payment Mode</label>
@@ -2810,11 +2855,11 @@ function recalcInvoice() {
   const days = parseFloat(document.getElementById('inv-days')?.value) || 0;
   const discount = parseFloat(document.getElementById('inv-discount')?.value) || 0;
   const extra = parseFloat(document.getElementById('inv-extra-amt')?.value) || 0;
-  const advance = parseFloat(document.getElementById('inv-advance')?.value) || 0;
 
   const subtotal = rate * days;
   const discountAmount = subtotal * (discount / 100);
   const total = subtotal - discountAmount + extra;
+  const advance = invoiceMode === 'final' ? total : (parseFloat(document.getElementById('inv-advance')?.value) || 0);
   const balance = Math.max(0, total - advance);
 
   const preview = document.getElementById('calc-preview');
@@ -2823,10 +2868,10 @@ function recalcInvoice() {
     <div class="calc-row"><span>${days} day(s) × ${formatINR(rate)}</span><span class="calc-val">${formatINR(subtotal)}</span></div>
     ${discount > 0 ? `<div class="calc-row text-success"><span>Discount (${discount}%)</span><span class="calc-val">−${formatINR(discountAmount)}</span></div>` : ''}
     ${extra > 0 ? `<div class="calc-row"><span>${escapeHTML(document.getElementById('inv-extra-desc')?.value || 'Additional charges')}</span><span class="calc-val">${formatINR(extra)}</span></div>` : ''}
-    <div class="calc-row total"><span>${invoiceMode === 'invoice' ? 'Total Payable' : 'Quoted Total'}</span><span class="calc-val">${formatINR(total)}</span></div>
-    ${invoiceMode === 'invoice' && advance > 0 ? `
-      <div class="calc-row" style="font-size: 13px; color: var(--muted);"><span>Advance received</span><span class="calc-val">${formatINR(advance)}</span></div>
-      <div class="calc-row" style="font-size: 14px; color: var(--warning); font-weight: 600;"><span>Balance due</span><span class="calc-val">${formatINR(balance)}</span></div>
+    <div class="calc-row total"><span>${invoiceMode === 'quotation' ? 'Quoted Total' : invoiceMode === 'final' ? 'Final Total' : 'Total Payable'}</span><span class="calc-val">${formatINR(total)}</span></div>
+    ${invoiceMode !== 'quotation' && advance > 0 ? `
+      <div class="calc-row" style="font-size: 13px; color: var(--muted);"><span>${invoiceMode === 'final' ? 'Amount paid' : 'Advance received'}</span><span class="calc-val">${formatINR(advance)}</span></div>
+      <div class="calc-row" style="font-size: 14px; color: ${balance > 0 ? 'var(--warning)' : 'var(--success)'}; font-weight: 600;"><span>Balance due</span><span class="calc-val">${formatINR(balance)}</span></div>
     ` : ''}
   `;
 }
@@ -2837,12 +2882,12 @@ function gatherInvoiceData() {
   const discount = parseFloat(document.getElementById('inv-discount')?.value) || 0;
   const extraDesc = document.getElementById('inv-extra-desc')?.value || '';
   const extra = parseFloat(document.getElementById('inv-extra-amt')?.value) || 0;
-  const advance = parseFloat(document.getElementById('inv-advance')?.value) || 0;
   const pmode = document.getElementById('inv-pmode')?.value || '';
 
   const subtotal = rate * days;
   const discountAmount = subtotal * (discount / 100);
   const total = subtotal - discountAmount + extra;
+  const advance = invoiceMode === 'final' ? total : (parseFloat(document.getElementById('inv-advance')?.value) || 0);
   const balance = Math.max(0, total - advance);
 
   return { rate, days, discount, extraDesc, extra, advance, pmode, subtotal, discountAmount, total, balance };
@@ -2890,7 +2935,7 @@ async function previewAndPrint() {
   b.balance = d.balance;
   b.paymentMode = d.pmode;
 
-  if (invoiceMode === 'invoice') {
+  if (invoiceMode !== 'quotation') {
     if (!b.invoiceNumber) {
       b.invoiceNumber = nextInvoiceNumber();
       b.invoiceDate = nowIso();
@@ -2901,6 +2946,14 @@ async function previewAndPrint() {
       b.status = 'confirmed';
       b.statusHistory = b.statusHistory || [];
       b.statusHistory.push({ status: 'confirmed', at: nowIso(), note: 'Invoice generated' });
+    }
+  }
+  if (invoiceMode === 'final') {
+    finalizePaidBooking(b);
+    if (b.status !== 'paid') {
+      b.statusHistory = b.statusHistory || [];
+      b.statusHistory.push({ status: 'paid', at: nowIso(), note: 'Final bill generated and payment finalized' });
+      b.status = 'paid';
     }
   }
   await saveBooking(b);
@@ -2916,11 +2969,11 @@ async function previewAndPrint() {
 }
 
 function buildPrintInvoice(b, mode) {
-  const docTitle = mode === 'invoice' ? 'INVOICE' : 'QUOTATION';
-  const docNumber = mode === 'invoice'
-    ? b.invoiceNumber
-    : 'QT-' + new Date().getFullYear() + '-' + b.id.slice(-6).toUpperCase();
-  const docDate = formatDate(mode === 'invoice' ? (b.invoiceDate || nowIso()) : nowIso());
+  const docTitle = mode === 'quotation' ? 'QUOTATION' : mode === 'final' ? 'FINAL BILL' : 'INVOICE';
+  const docNumber = mode === 'quotation'
+    ? 'QT-' + new Date().getFullYear() + '-' + b.id.slice(-6).toUpperCase()
+    : b.invoiceNumber;
+  const docDate = formatDate(mode === 'quotation' ? nowIso() : (mode === 'final' ? (b.paidDate || b.invoiceDate || nowIso()) : (b.invoiceDate || nowIso())));
 
   const serviceDesc = `${TYPE_LABEL[b.type]}${b.category ? ' — ' + b.category : ''}`;
   const periodDesc = b.returnDate
@@ -2982,7 +3035,7 @@ function buildPrintInvoice(b, mode) {
 
     <div class="invoice-parties">
       <div class="party-block">
-        <div class="party-label">${mode === 'invoice' ? 'Billed To' : 'Quote For'}</div>
+        <div class="party-label">${mode === 'quotation' ? 'Quote For' : 'Billed To'}</div>
         <div class="party-name">${escapeHTML(b.name)}</div>
         <div class="party-detail">${escapeHTML(b.phone)}${b.email ? ' · ' + escapeHTML(b.email) : ''}</div>
       </div>
@@ -3022,27 +3075,29 @@ function buildPrintInvoice(b, mode) {
         <div class="totals-row line"><span>Subtotal</span><span class="v">${formatINR(b.subtotal)}</span></div>
         ${b.discountPercent > 0 ? `<div class="totals-row line" style="color:#2E7D32;"><span>Discount (${b.discountPercent}%)</span><span class="v">−${formatINR(b.discountAmount)}</span></div>` : ''}
         ${b.extraCharges > 0 ? `<div class="totals-row line"><span>${escapeHTML(b.extraDesc || 'Extras')}</span><span class="v">${formatINR(b.extraCharges)}</span></div>` : ''}
-        <div class="totals-row grand"><span>${mode === 'invoice' ? 'TOTAL PAYABLE' : 'QUOTED TOTAL'}</span><span class="v">${formatINR(b.total)}</span></div>
+        <div class="totals-row grand"><span>${mode === 'quotation' ? 'QUOTED TOTAL' : mode === 'final' ? 'FINAL TOTAL' : 'TOTAL PAYABLE'}</span><span class="v">${formatINR(b.total)}</span></div>
       </div>
     </div>
 
-    ${mode === 'invoice' && (b.advance > 0 || b.balance > 0) ? `
+    ${mode !== 'quotation' && (b.advance > 0 || b.balance > 0) ? `
     <div class="payment-block">
       <div class="payment-card">
-        <div class="payment-label">Advance Received${b.paymentMode ? ' · ' + escapeHTML(b.paymentMode) : ''}</div>
+        <div class="payment-label">${mode === 'final' ? 'Amount Paid' : 'Advance Received'}${b.paymentMode ? ' · ' + escapeHTML(b.paymentMode) : ''}</div>
         <div class="payment-value">${formatINR(b.advance)}</div>
       </div>
-      <div class="payment-card" style="border-left-color:#C62828;">
-        <div class="payment-label" style="color:#C62828;">Balance Due</div>
-        <div class="payment-value" style="color:#C62828;">${formatINR(b.balance)}</div>
+      <div class="payment-card" style="border-left-color:${b.balance > 0 ? '#C62828' : '#2E7D32'};">
+        <div class="payment-label" style="color:${b.balance > 0 ? '#C62828' : '#2E7D32'};">${b.balance > 0 ? 'Balance Due' : 'Payment Status'}</div>
+        <div class="payment-value" style="color:${b.balance > 0 ? '#C62828' : '#2E7D32'};">${b.balance > 0 ? formatINR(b.balance) : 'PAID'}</div>
       </div>
     </div>` : ''}
 
     <div class="invoice-notes">
       <strong>Terms &amp; Notes:</strong>
-      ${mode === 'invoice'
-        ? '• Balance to be settled before service completion. <br>• For self-drive: fuel, tolls, and damages are extra. <br>• Cancellation within 24 hours of pickup incurs charges. <br>• For any queries, call us on the numbers above.'
-        : '• This is a quotation, not a confirmed booking. <br>• Prices valid for 7 days from the date above. <br>• Final invoice will be issued post-confirmation. <br>• To confirm this booking, call us on the numbers above.'
+      ${mode === 'final'
+        ? '• Payment has been received in full. <br>• This final bill confirms settlement for the service listed above. <br>• For any queries, call us on the numbers above.'
+        : mode === 'invoice'
+          ? '• Balance to be settled before service completion. <br>• For self-drive: fuel, tolls, and damages are extra. <br>• Cancellation within 24 hours of pickup incurs charges. <br>• For any queries, call us on the numbers above.'
+          : '• This is a quotation, not a confirmed booking. <br>• Prices valid for 7 days from the date above. <br>• Final invoice will be issued post-confirmation. <br>• To confirm this booking, call us on the numbers above.'
       }
     </div>
 
@@ -3063,10 +3118,10 @@ function renderEarnings() {
   const curMonth = now.getMonth();
   const curYear = now.getFullYear();
 
-  const completed = STATE.bookings.filter(b => b.status === 'completed' && b.completedDate);
+  const paid = STATE.bookings.filter(b => b.status === 'paid' && b.paidDate);
   const monthMap = {};
-  completed.forEach(b => {
-    const d = new Date(b.completedDate);
+  paid.forEach(b => {
+    const d = new Date(b.paidDate);
     const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
     if (!monthMap[key]) monthMap[key] = { amount: 0, count: 0, date: d };
     monthMap[key].amount += Number(b.total) || 0;
@@ -3077,14 +3132,14 @@ function renderEarnings() {
   const monthTotal = monthMap[curYear + '-' + String(curMonth + 1).padStart(2, '0')]?.amount || 0;
   const monthCount = monthMap[curYear + '-' + String(curMonth + 1).padStart(2, '0')]?.count || 0;
 
-  const yearTotal = completed
-    .filter(b => new Date(b.completedDate).getFullYear() === curYear)
+  const yearTotal = paid
+    .filter(b => new Date(b.paidDate).getFullYear() === curYear)
     .reduce((s, b) => s + (Number(b.total) || 0), 0);
 
   // category split for current year
   const catSplit = { cars: 0, buses: 0, trucks: 0, farmhouses: 0 };
-  completed
-    .filter(b => new Date(b.completedDate).getFullYear() === curYear)
+  paid
+    .filter(b => new Date(b.paidDate).getFullYear() === curYear)
     .forEach(b => { catSplit[b.type] += Number(b.total) || 0; });
 
   // last 6 months for chart
@@ -3104,7 +3159,7 @@ function renderEarnings() {
       <div class="earnings-hero">
         <div class="earnings-hero-label">${now.toLocaleString('en-IN', { month: 'long', year: 'numeric' })} earnings so far</div>
         <div class="earnings-hero-value">${formatINR(monthTotal)}</div>
-        <div class="earnings-hero-sub">${monthCount} completed booking${monthCount !== 1 ? 's' : ''} this month · ${formatINR(yearTotal)} earned in ${curYear} total</div>
+        <div class="earnings-hero-sub">${monthCount} paid booking${monthCount !== 1 ? 's' : ''} this month · ${formatINR(yearTotal)} earned in ${curYear} total</div>
       </div>
 
       <div class="earnings-grid">
@@ -3140,9 +3195,9 @@ function renderEarnings() {
 
       <div class="earnings-card" style="margin-top: 24px;">
         <div class="earnings-card-title">Month-by-Month History</div>
-        <div class="earnings-card-sub">Earnings from completed bookings, attributed to month of completion</div>
+        <div class="earnings-card-sub">Earnings from paid bookings, attributed to month of payment</div>
         ${sortedMonths.length === 0
-          ? `<div style="text-align:center; padding: 40px 20px; color: var(--muted);">No completed bookings yet. Mark bookings as "Completed" after the customer's trip ends to track earnings.</div>`
+          ? `<div style="text-align:center; padding: 40px 20px; color: var(--muted);">No paid bookings yet. Click "Paid" after payment is received to track earnings.</div>`
           : `<div class="month-list">
               ${sortedMonths.map(key => {
                 const m = monthMap[key];
